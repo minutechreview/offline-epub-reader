@@ -99,15 +99,18 @@
     </div>
 
     <div id="continueCard" class="continue-card hidden">
+      <img id="continueCover" class="continue-cover hidden" alt="">
       <div class="continue-info">
         <div class="continue-label" data-i18n="continueListening">Continue listening</div>
         <div id="continueTitle" class="continue-title"></div>
         <div id="continuePos" class="continue-pos"></div>
+        <div class="continue-bar"><div id="continueBarFill"></div></div>
         <div id="continueRecap" class="continue-recap hidden"></div>
       </div>
       <button id="btnContinue" class="primary-btn" data-i18n="continue">▶ Continue</button>
     </div>
 
+    <div id="statsStrip" class="stats-strip hidden"></div>
     <h2 class="section-title" data-i18n="recentBooks">Recent books</h2>
     <div id="recentList" class="recent-list">
       <div class="empty-note" data-i18n="noBooksYet">No books yet. Open an EPUB or PDF to begin.</div>
@@ -126,6 +129,7 @@
 
   <!-- ============ READER SCREEN ============ -->
   <section id="reader" class="screen hidden">
+    <div id="readerBackdrop" aria-hidden="true"></div>
     <header id="readerHeader" class="reader-header">
       <button id="btnBack" class="icon-btn" aria-label="Back" data-i18n-aria="ariaBack">←</button>
       <div class="header-book">
@@ -248,11 +252,21 @@
       <button id="btnNext" class="abtn" aria-label="Next sentence" data-i18n-aria="ariaNextSentence">⏭</button>
       <button id="btnBack15" class="abtn" aria-label="Back 15 seconds" data-i18n-aria="ariaBack15">−15s</button>
       <button id="btnFwd15" class="abtn" aria-label="Forward 15 seconds" data-i18n-aria="ariaFwd15">+15s</button>
+      <button id="btnCarMode" class="abtn" aria-label="Car mode" data-i18n-aria="ariaCarMode">🚗</button>
       <div class="ab-mid">
         <div id="abProgress" class="ab-progress"><div id="abProgressFill"></div></div>
         <div id="abInfo" class="ab-info">—</div>
       </div>
     </footer>
+      <div id="carMode" class="car-mode hidden">
+      <div id="carTitle" class="car-title"></div>
+      <button id="carPlay" class="car-play" aria-label="Play or pause" data-i18n-aria="ariaPlayPause">▶</button>
+      <div class="car-row">
+        <button id="carBack" class="car-btn">−15s</button>
+        <button id="carBookmark" class="car-btn">🔖</button>
+        <button id="carExit" class="car-btn">✕ Exit</button>
+      </div>
+    </div>
   </section>
 
   <!-- ============ SETTINGS SHEET ============ -->
@@ -365,12 +379,17 @@
           <option value="2">2×</option>
         </select>
       </label>
+      <div class="set-row"><span data-i18n="voices">Voices</span><button id="btnVoicesFromSettings" class="mini-btn" type="button">🔊 Choose voice</button></div>
       <label class="set-row"><span data-i18n="edgeVoice">Telugu/Hindi voice</span>
-        <span class="set-value">Device voice only</span>
+        <span class="set-value">Natural online · phone voice offline</span>
       </label>
       <label class="set-row"><span data-i18n="genre">Genre</span>
         <span id="genreDetected" class="set-value">—</span>
       </label>
+      <div class="set-toggle">
+        <div><div class="t-label">Emotion reading</div><div class="t-sub">Dialogue, questions and suspense read with feeling. Off = plain reading</div></div>
+        <label class="switch"><input id="setEmotion" type="checkbox" checked><span class="knob"></span></label>
+      </div>
       <label class="set-row"><span data-i18n="moodFollow">Follow mood</span>
         <input id="setMoodFollow" type="checkbox" checked>
       </label>
@@ -392,14 +411,14 @@
         <span>Cache</span>
         <button id="btnClearCache" class="mini-btn" type="button">Clear cache</button>
       </div>
-      <div class="set-note">Clear cache removes app files and old voice data. Books, reading place, notes and settings stay safe — your phone voice needs no download. Hard refresh loads the newest app version right away.</div>
+      <div class="set-note">Clear cache removes app files and old voice data. Books, reading place, notes, settings and downloaded Piper voices stay safe. Hard refresh loads the newest app version right away.</div>
       <div class="set-note" id="narrTiming">Last chapter timing: —</div>
       <div class="set-row">
         <span>English voice</span>
-        <span class="set-value">Device voice only</span>
+        <span class="set-value">Natural online (region) · phone voice offline</span>
       </div>
-      <div class="set-note" id="kokoroNote">Your phone's own voice reads — fully offline, no servers, no downloads. Indian voices are preferred automatically.</div>
-      <div class="set-note" id="appVersion">Version 3.10.6</div>
+      <div class="set-note" id="kokoroNote">Online, a natural voice reads (English matches your region by timezone). Offline, your phone voice always reads. Telugu Piper voices can be downloaded once in Voices and then work offline.</div>
+      <div class="set-note" id="appVersion">Version 3.13.10</div>
       <button id="btnExportHighlights" class="tool-btn" data-i18n="exportHighlights">Export highlights</button>
     </div>
   </div>
@@ -443,6 +462,27 @@
   <div id="brightOverlay" class="bright-overlay"></div>
   <div id="nightOverlay" class="night-overlay"></div>
 
+  <div id="exitPopup" class="sheet hidden" role="alertdialog" aria-labelledby="exitTitle">
+    <div class="sheet-card exit-card">
+      <img id="exitCover" class="exit-cover hidden" alt="">
+      <div class="exit-bookmark" aria-hidden="true">🔖</div>
+      <h3 id="exitTitle">Close the book for now?</h3>
+      <p class="update-text" id="exitText">Your place is bookmarked. The story will wait right here.</p>
+      <div class="sheet-actions update-actions">
+        <button id="btnExitNo" class="primary-btn" type="button">Keep reading</button>
+        <p class="exit-hint">Swipe back again to exit</p>
+      </div>
+    </div>
+  </div>
+  <div id="miniPlayer" class="mini-player hidden" role="button" aria-label="Now playing — tap to open the book" data-i18n-aria="ariaNowPlaying">
+    <div class="mini-meta">
+      <div id="miniTitle" class="mini-title">Book</div>
+      <div id="miniChapter" class="mini-chapter">Chapter 1</div>
+    </div>
+    <button id="miniPlay" class="mini-play-btn" type="button" aria-label="Play or pause" data-i18n-aria="ariaPlayPause">▶</button>
+    <button id="miniClose" class="mini-play-btn mini-close" type="button" aria-label="Stop listening" data-i18n-aria="ariaStopListening">✕</button>
+  </div>
+  <div id="netPill" class="net-pill on" role="status" aria-live="polite">● Online</div>
   <div id="toast" class="toast hidden"></div>
   <!-- v3.1: reader 3-dot menu (Play Books): Bookmark, Theme, Focus, Note, Read aloud, Settings, Help, Feedback -->
   <!-- v3.6.2 (F61): on phones the Theme / Focus / Bookmark / Note / Settings header buttons are hidden,
@@ -454,6 +494,7 @@
     <button id="menuFocus">Focus mode</button>
     <button id="menuNote">Add a note</button>
     <button id="menuReadAloud">Read aloud</button>
+    <button id="menuVoices">🔊 Voices</button>
     <button id="menuSettings">Settings</button>
     <button id="menuHelp">Help</button>
     <button id="menuFeedback">Feedback</button>
@@ -463,6 +504,7 @@
     <button data-min="15">15 min</button>
     <button data-min="30">30 min</button>
     <button data-min="60">60 min</button>
+    <button data-min="chapter">End of chapter</button>
   </div>
   <div id="moodMenu" class="sleep-menu hidden"></div>
 </div>

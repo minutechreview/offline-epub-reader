@@ -565,6 +565,93 @@ body.dev-tablet .recent-list { display: grid; grid-template-columns: 1fr 1fr; }
 .bright-overlay { position: fixed; inset: 0; pointer-events: none; z-index: 45; background: #000; opacity: 0; }
 .night-overlay { position: fixed; inset: 0; pointer-events: none; z-index: 46; background: rgba(255, 140, 40, .14); opacity: 0; }
 
+/* v3.10.7: mini music-player capsule over the library */
+.mini-player { position: fixed; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 65; display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 18px; border-radius: 999px; background: var(--surface); color: var(--text); border: 1px solid var(--border); box-shadow: 0 8px 28px rgba(0,0,0,.28); cursor: pointer; }
+.mini-player.hidden { display: none; }
+.mini-meta { flex: 1; min-width: 0; }
+.mini-title { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-chapter { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-play-btn { width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--accent); color: var(--accent-text); font-size: 18px; cursor: pointer; flex: none; }
+.mini-play-btn.mini-close { width: 36px; height: 36px; background: transparent; color: var(--muted); font-size: 15px; }
+
+/* v3.10.8: remove-book control on library cards */
+.book-del { flex: none; align-self: flex-start; padding: 6px 10px; border-radius: 999px; color: var(--muted); font-size: 14px; cursor: pointer; }
+.book-del.armed { background: #b3261e; color: #fff; font-weight: 600; }
+
+/* v3.10.15: in-app voice picker */
+.voice-pick-list { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 12px; }
+.voice-pick { text-align: left; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 14px; cursor: pointer; }
+.voice-pick.active { border-color: var(--accent); font-weight: 600; }
+
+/* v3.10.16 (user, 2026-12-24): immersive book screen — the cover
+   fills the top, fading down into the desk colour; the page and
+   text sit over the faded part. */
+#reader { position: relative; }
+#readerBackdrop { position: absolute; inset: 0; z-index: 0; background-size: cover; background-position: center top; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+#readerBackdrop.on { opacity: 1; }
+#readerBackdrop::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.22) 0%, rgba(0,0,0,0) 20%, color-mix(in srgb, var(--desk) 55%, transparent) 48%, var(--desk) 78%); }
+#reader > *:not(#readerBackdrop) { position: relative; z-index: 1; }
+#reader.immersive .flip-wrap { background: transparent; }
+#reader.immersive .reader-header { background: transparent; border-bottom-color: transparent; color: #fff; }
+#reader.immersive .hdr-title, #reader.immersive .hdr-author { color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.55); }
+#reader.immersive .reader-header .icon-btn { color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.55); }
+#reader.immersive .mood-bar { background: transparent; border-bottom-color: transparent; color: #fff; }
+#reader.immersive .mood-bar * { color: #fff; }
+#reader.immersive .reader-header .icon-btn { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.25); }
+
+/* v3.10.17: creative exit confirm */
+.exit-card { max-width: 360px; border-radius: 22px; text-align: center; margin: 0 16px; padding-top: 22px; }
+.exit-cover { width: 84px; height: 126px; object-fit: cover; border-radius: 10px; box-shadow: 0 10px 26px rgba(0,0,0,.35); margin: 0 auto 10px; display: block; transform: rotate(-3deg); }
+.exit-cover.hidden { display: none; }
+.exit-bookmark { font-size: 34px; margin-bottom: 6px; }
+.exit-card h3 { font-size: 20px; margin-bottom: 6px; }
+
+/* v3.10.19 (user screenshot, 2026-12-24): capsule sat over the exit
+   dialog buttons. Sheets now sit above the mini player. */
+.sheet { z-index: 90; }
+#exitPopup { align-items: center; z-index: 96; }
+
+/* v3.10.21 (user, 2026-12-24): true immersive — the COVER is the
+   screen. Fade 0 at top rising to 100 at bottom; blur follows the
+   same gradient (sharp top, blurred bottom); text sits over the
+   faded part with no solid page card. */
+#readerBackdrop::before { content: ''; position: absolute; inset: -6%; background-image: inherit; background-size: cover; background-position: center top; filter: blur(22px) saturate(1.15); -webkit-mask-image: linear-gradient(to bottom, transparent 18%, black 88%); mask-image: linear-gradient(to bottom, transparent 18%, black 88%); }
+#readerBackdrop::after { background: linear-gradient(to bottom, rgba(0,0,0,.28) 0%, rgba(0,0,0,0) 22%, color-mix(in srgb, var(--bg) 38%, transparent) 55%, color-mix(in srgb, var(--bg) 82%, transparent) 82%, var(--bg) 100%); }
+#reader.immersive .page { background: transparent; border-color: transparent; box-shadow: none; }
+#reader.immersive .page .rd, #reader.immersive .page p { text-shadow: 0 1px 10px color-mix(in srgb, var(--bg) 65%, transparent); }
+#reader.immersive .mood-strip { background: transparent; border-bottom-color: transparent; color: #fff; }
+#reader.immersive .mood-strip * { color: #fff; }
+
+/* v3.11.0 ELITE batch (reference: Play Books / Audible / Kindle / Apple Books) */
+.continue-cover { width: 64px; height: 96px; object-fit: cover; border-radius: 6px; box-shadow: var(--paper-shadow); flex: none; }
+.continue-bar { height: 5px; border-radius: 3px; background: var(--border); margin-top: 8px; overflow: hidden; }
+#continueBarFill { height: 100%; width: 0; background: var(--accent); border-radius: 3px; transition: width .4s ease; }
+/* Reading ruler (Kindle): while listening, non-speaking sentences dim */
+body.listening .page .sentence { opacity: .42; transition: opacity .35s ease; }
+body.listening .page .sentence.speaking { opacity: 1; }
+#pagesLeft { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) {
+  .page.flip-out, .page.flip-in { animation: none; }
+  * { transition-duration: .01ms !important; }
+}
+
+/* v3.12.0 ELITE batch 2 */
+.stats-strip { display: flex; gap: 10px; margin: 4px 0 10px; }
+.stats-strip .stat { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; text-align: center; }
+.stats-strip .stat b { display: block; font-size: 20px; color: var(--accent); }
+.stats-strip .stat span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.car-mode { position: fixed; inset: 0; z-index: 80; background: #000; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; }
+.car-mode.hidden { display: none; }
+.car-title { font-size: 22px; font-weight: 700; text-align: center; padding: 0 24px; }
+.car-play { width: 150px; height: 150px; border-radius: 50%; border: none; background: var(--accent); color: var(--accent-text); font-size: 56px; }
+.car-row { display: flex; gap: 16px; }
+.car-btn { min-width: 96px; min-height: 64px; border-radius: 16px; border: 1px solid #444; background: #1a1a1a; color: #fff; font-size: 20px; }
+
+.voice-row{display:flex;gap:6px;align-items:stretch}.voice-row .voice-pick{flex:1}.voice-del{flex:0 0 auto;width:46px;border-radius:12px;border:1px solid var(--border);background:transparent;color:#c0392b;font-size:16px;cursor:pointer;opacity:.75}.voice-del.confirm{width:auto;padding:0 12px;background:#c0392b;color:#fff;opacity:1;font-size:13px;font-weight:600}
+
+.net-pill{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:64px;z-index:120;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(20,20,20,.55);color:#7ee2a0;pointer-events:none;backdrop-filter:blur(4px)}
+.net-pill.off{color:#ffb3a0}
+
 </style>
 </head>
 <body>
@@ -632,15 +719,18 @@ body.dev-tablet .recent-list { display: grid; grid-template-columns: 1fr 1fr; }
     </div>
 
     <div id="continueCard" class="continue-card hidden">
+      <img id="continueCover" class="continue-cover hidden" alt="">
       <div class="continue-info">
         <div class="continue-label" data-i18n="continueListening">Continue listening</div>
         <div id="continueTitle" class="continue-title"></div>
         <div id="continuePos" class="continue-pos"></div>
+        <div class="continue-bar"><div id="continueBarFill"></div></div>
         <div id="continueRecap" class="continue-recap hidden"></div>
       </div>
       <button id="btnContinue" class="primary-btn" data-i18n="continue">▶ Continue</button>
     </div>
 
+    <div id="statsStrip" class="stats-strip hidden"></div>
     <h2 class="section-title" data-i18n="recentBooks">Recent books</h2>
     <div id="recentList" class="recent-list">
       <div class="empty-note" data-i18n="noBooksYet">No books yet. Open an EPUB or PDF to begin.</div>
@@ -659,6 +749,7 @@ body.dev-tablet .recent-list { display: grid; grid-template-columns: 1fr 1fr; }
 
   <!-- ============ READER SCREEN ============ -->
   <section id="reader" class="screen hidden">
+    <div id="readerBackdrop" aria-hidden="true"></div>
     <header id="readerHeader" class="reader-header">
       <button id="btnBack" class="icon-btn" aria-label="Back" data-i18n-aria="ariaBack">←</button>
       <div class="header-book">
@@ -781,11 +872,21 @@ body.dev-tablet .recent-list { display: grid; grid-template-columns: 1fr 1fr; }
       <button id="btnNext" class="abtn" aria-label="Next sentence" data-i18n-aria="ariaNextSentence">⏭</button>
       <button id="btnBack15" class="abtn" aria-label="Back 15 seconds" data-i18n-aria="ariaBack15">−15s</button>
       <button id="btnFwd15" class="abtn" aria-label="Forward 15 seconds" data-i18n-aria="ariaFwd15">+15s</button>
+      <button id="btnCarMode" class="abtn" aria-label="Car mode" data-i18n-aria="ariaCarMode">🚗</button>
       <div class="ab-mid">
         <div id="abProgress" class="ab-progress"><div id="abProgressFill"></div></div>
         <div id="abInfo" class="ab-info">—</div>
       </div>
     </footer>
+      <div id="carMode" class="car-mode hidden">
+      <div id="carTitle" class="car-title"></div>
+      <button id="carPlay" class="car-play" aria-label="Play or pause" data-i18n-aria="ariaPlayPause">▶</button>
+      <div class="car-row">
+        <button id="carBack" class="car-btn">−15s</button>
+        <button id="carBookmark" class="car-btn">🔖</button>
+        <button id="carExit" class="car-btn">✕ Exit</button>
+      </div>
+    </div>
   </section>
 
   <!-- ============ SETTINGS SHEET ============ -->
@@ -898,12 +999,17 @@ body.dev-tablet .recent-list { display: grid; grid-template-columns: 1fr 1fr; }
           <option value="2">2×</option>
         </select>
       </label>
+      <div class="set-row"><span data-i18n="voices">Voices</span><button id="btnVoicesFromSettings" class="mini-btn" type="button">🔊 Choose voice</button></div>
       <label class="set-row"><span data-i18n="edgeVoice">Telugu/Hindi voice</span>
-        <span class="set-value">Device voice only</span>
+        <span class="set-value">Natural online · phone voice offline</span>
       </label>
       <label class="set-row"><span data-i18n="genre">Genre</span>
         <span id="genreDetected" class="set-value">—</span>
       </label>
+      <div class="set-toggle">
+        <div><div class="t-label">Emotion reading</div><div class="t-sub">Dialogue, questions and suspense read with feeling. Off = plain reading</div></div>
+        <label class="switch"><input id="setEmotion" type="checkbox" checked><span class="knob"></span></label>
+      </div>
       <label class="set-row"><span data-i18n="moodFollow">Follow mood</span>
         <input id="setMoodFollow" type="checkbox" checked>
       </label>
@@ -925,14 +1031,14 @@ body.dev-tablet .recent-list { display: grid; grid-template-columns: 1fr 1fr; }
         <span>Cache</span>
         <button id="btnClearCache" class="mini-btn" type="button">Clear cache</button>
       </div>
-      <div class="set-note">Clear cache removes app files and old voice data. Books, reading place, notes and settings stay safe — your phone voice needs no download. Hard refresh loads the newest app version right away.</div>
+      <div class="set-note">Clear cache removes app files and old voice data. Books, reading place, notes, settings and downloaded Piper voices stay safe. Hard refresh loads the newest app version right away.</div>
       <div class="set-note" id="narrTiming">Last chapter timing: —</div>
       <div class="set-row">
         <span>English voice</span>
-        <span class="set-value">Device voice only</span>
+        <span class="set-value">Natural online (region) · phone voice offline</span>
       </div>
-      <div class="set-note" id="kokoroNote">Your phone's own voice reads — fully offline, no servers, no downloads. Indian voices are preferred automatically.</div>
-      <div class="set-note" id="appVersion">Version 3.10.6</div>
+      <div class="set-note" id="kokoroNote">Online, a natural voice reads (English matches your region by timezone). Offline, your phone voice always reads. Telugu Piper voices can be downloaded once in Voices and then work offline.</div>
+      <div class="set-note" id="appVersion">Version 3.13.10</div>
       <button id="btnExportHighlights" class="tool-btn" data-i18n="exportHighlights">Export highlights</button>
     </div>
   </div>
@@ -976,6 +1082,27 @@ body.dev-tablet .recent-list { display: grid; grid-template-columns: 1fr 1fr; }
   <div id="brightOverlay" class="bright-overlay"></div>
   <div id="nightOverlay" class="night-overlay"></div>
 
+  <div id="exitPopup" class="sheet hidden" role="alertdialog" aria-labelledby="exitTitle">
+    <div class="sheet-card exit-card">
+      <img id="exitCover" class="exit-cover hidden" alt="">
+      <div class="exit-bookmark" aria-hidden="true">🔖</div>
+      <h3 id="exitTitle">Close the book for now?</h3>
+      <p class="update-text" id="exitText">Your place is bookmarked. The story will wait right here.</p>
+      <div class="sheet-actions update-actions">
+        <button id="btnExitNo" class="primary-btn" type="button">Keep reading</button>
+        <p class="exit-hint">Swipe back again to exit</p>
+      </div>
+    </div>
+  </div>
+  <div id="miniPlayer" class="mini-player hidden" role="button" aria-label="Now playing — tap to open the book" data-i18n-aria="ariaNowPlaying">
+    <div class="mini-meta">
+      <div id="miniTitle" class="mini-title">Book</div>
+      <div id="miniChapter" class="mini-chapter">Chapter 1</div>
+    </div>
+    <button id="miniPlay" class="mini-play-btn" type="button" aria-label="Play or pause" data-i18n-aria="ariaPlayPause">▶</button>
+    <button id="miniClose" class="mini-play-btn mini-close" type="button" aria-label="Stop listening" data-i18n-aria="ariaStopListening">✕</button>
+  </div>
+  <div id="netPill" class="net-pill on" role="status" aria-live="polite">● Online</div>
   <div id="toast" class="toast hidden"></div>
   <!-- v3.1: reader 3-dot menu (Play Books): Bookmark, Theme, Focus, Note, Read aloud, Settings, Help, Feedback -->
   <!-- v3.6.2 (F61): on phones the Theme / Focus / Bookmark / Note / Settings header buttons are hidden,
@@ -987,6 +1114,7 @@ body.dev-tablet .recent-list { display: grid; grid-template-columns: 1fr 1fr; }
     <button id="menuFocus">Focus mode</button>
     <button id="menuNote">Add a note</button>
     <button id="menuReadAloud">Read aloud</button>
+    <button id="menuVoices">🔊 Voices</button>
     <button id="menuSettings">Settings</button>
     <button id="menuHelp">Help</button>
     <button id="menuFeedback">Feedback</button>
@@ -996,6 +1124,7 @@ body.dev-tablet .recent-list { display: grid; grid-template-columns: 1fr 1fr; }
     <button data-min="15">15 min</button>
     <button data-min="30">30 min</button>
     <button data-min="60">60 min</button>
+    <button data-min="chapter">End of chapter</button>
   </div>
   <div id="moodMenu" class="sleep-menu hidden"></div>
 </div>
@@ -1080,7 +1209,7 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
    the same number; on load the app fetches it (no-store) and, if it differs,
    shows a "New version available — Reload" banner. That is the stale-cache
    fix: a hard reload can never silently keep serving an old build. */
-const APP_VERSION = '3.10.6';
+const APP_VERSION = '3.13.10';
 
 /* ---------------- utilities ---------------- */
 const $ = s => document.querySelector(s);
@@ -1097,9 +1226,9 @@ function fmtDur(sec) { const h = Math.floor(sec / 3600), m = Math.round((sec % 3
 /* The app UI language follows the BROWSER language automatically (no picker).
    Book language is auto-detected from the book content only. */
 const I18N = {
-  en: { appTitle: 'Offline EPUB Reader', appSub: 'Read or listen to any book — fully offline, free, private.', openBook: '📖 Open a book', openHint: 'EPUB or PDF — the file never leaves your device.', continueListening: 'Continue listening', continue: '▶ Continue', recentBooks: 'Recent books', noBooksYet: 'No books yet. Open an EPUB or PDF to begin.', backup: '⬇ Backup library', restore: '⬆ Restore library', storage: '🗄 Storage', voices: '🔊 Voices', languages: '🌐 Languages', chapters: 'Chapters', bookmarks: 'Bookmarks', highlights: 'Highlights', searchPh: 'Search in book…', gotoPagePh: 'Page #', go: 'Go', playBelow: '▶ Read aloud', settings: 'Settings', theme: 'Theme', themeBook: 'Book page', themeWhite: 'White', themeDark: 'Dark', direction: 'Page direction', dirVertical: 'Vertical pages', dirHorizontal: 'Horizontal flip', font: 'Font', fontSerif: 'Serif (book)', fontSans: 'Sans (clean)', fontTelugu: 'Telugu', fontSize: 'Font size', lineSpacing: 'Line spacing', voice: 'Voice', genre: 'Genre', moodFollow: 'Follow mood', sleepDefault: 'Sleep timer default', off: 'Off', largeText: 'Large text', highContrast: 'High contrast', voiceNote: 'Your phone\u2019s own voice reads — fully offline, no servers, no downloads. Indian voices are preferred automatically. The book\u2019s language is detected automatically.', exportHighlights: 'Export highlights', edgeVoice: 'Telugu/Hindi voice', voiceFemale: 'Female voice', voiceMale: 'Male voice', nowMood: 'Now:', mood: 'Mood', define: 'Define', hear: '🔊 Hear', highlight: '✎ Highlight', copy: 'Copy', ariaBack: 'Back', ariaFocusMode: 'Focus mode', ariaBookmark: 'Bookmark', ariaAddNote: 'Add a note', ariaMenu: 'Menu', ariaExitFocus: 'Exit focus mode', ariaPrevPage: 'Previous page', ariaNextPage: 'Next page', ariaPage: 'Page', ariaPlayPause: 'Play or pause', ariaPrevSentence: 'Previous sentence', ariaNextSentence: 'Next sentence', ariaBack15: 'Back 15 seconds', ariaFwd15: 'Forward 15 seconds', ariaSmallerText: 'Smaller text', ariaLargerText: 'Larger text', ariaLessLineSpacing: 'Less line spacing', ariaMoreLineSpacing: 'More line spacing', ariaWhiteTheme: 'White theme', ariaCreamTheme: 'Cream theme', ariaBlackTheme: 'Black theme', ariaSpeed: 'Speed' },
-  te: { appTitle: 'ఆఫ్‌లైన్ EPUB రీడర్', appSub: 'ఏ పుస్తకాన్నైనా చదవండి లేదా వినండి — పూర్తిగా ఆఫ్‌లైన్, ఉచితం, ప్రైవేట్.', openBook: '📖 పుస్తకం తెరవండి', openHint: 'EPUB లేదా PDF — ఫైల్ మీ పరికరాన్ని వదలదు.', continueListening: 'వినడం కొనసాగించండి', continue: '▶ కొనసాగించు', recentBooks: 'ఇటీవలి పుస్తకాలు', noBooksYet: 'ఇంకా పుస్తకాలు లేవు. ప్రారంభించడానికి EPUB లేదా PDF తెరవండి.', backup: '⬇ లైబ్రరీ బ్యాకప్', restore: '⬆ లైబ్రరీ పునరుద్ధరణ', storage: '🗄 నిల్వ', voices: '🔊 గొంతులు', languages: '🌐 భాషలు', chapters: 'అధ్యాయాలు', bookmarks: 'బుక్‌మార్కులు', highlights: 'హైలైట్లు', searchPh: 'పుస్తకంలో వెతకండి…', gotoPagePh: 'పేజీ #', go: 'వెళ్ళు', playBelow: '▶ బిగ్గరగా చదవండి', settings: 'సెట్టింగులు', theme: 'థీమ్', themeBook: 'పుస్తక పేజీ', themeWhite: 'తెలుపు', themeDark: 'చీకటి', direction: 'పేజీ దిశ', dirVertical: 'నిలువు పేజీలు', dirHorizontal: 'అడ్డంగా తిప్పండి', font: 'ఫాంట్', fontSerif: 'సెరిఫ్ (పుస్తకం)', fontSans: 'సాన్స్ (స్పష్టం)', fontTelugu: 'తెలుగు', fontSize: 'అక్షర పరిమాణం', lineSpacing: 'లైన్ అంతరం', voice: 'గొంతు', genre: 'శైలి', moodFollow: 'మూడ్ అనుసరించు', sleepDefault: 'స్లీప్ టైమర్', off: 'ఆపివేయి', largeText: 'పెద్ద అక్షరాలు', highContrast: 'అధిక కాంట్రాస్ట్', voiceNote: 'మీ ఫోన్ గొంతే చదువుతుంది — పూర్తిగా ఆఫ్‌లైన్, సర్వర్లు లేవు, డౌన్‌లోడ్లు లేవు. భారతీయ గొంతులకే ప్రాధాన్యత. పుస్తక భాష ఆటోమేటిక్‌గా గుర్తించబడుతుంది.', exportHighlights: 'హైలైట్లు ఎగుమతి', edgeVoice: 'తెలుగు/హిందీ గొంతు', voiceFemale: 'స్త్రీ గొంతు', voiceMale: 'పురుష గొంతు', nowMood: 'ఇప్పుడు:', mood: 'మూడ్', define: 'అర్థం', hear: '🔊 వినండి', highlight: '✎ హైలైట్', copy: 'కాపీ', ariaBack: 'వెనుకకు', ariaFocusMode: 'ఫోకస్ మోడ్', ariaBookmark: 'బుక్‌మార్క్', ariaAddNote: 'గమనిక జోడించండి', ariaMenu: 'మెనూ', ariaExitFocus: 'ఫోకస్ మోడ్ నుండి బయటకు', ariaPrevPage: 'మునుపటి పేజీ', ariaNextPage: 'తదుపరి పేజీ', ariaPage: 'పేజీ', ariaPlayPause: 'ప్లే లేదా పాజ్', ariaPrevSentence: 'మునుపటి వాక్యం', ariaNextSentence: 'తదుపరి వాక్యం', ariaBack15: '15 సెకన్లు వెనుకకు', ariaFwd15: '15 సెకన్లు ముందుకు', ariaSmallerText: 'చిన్న అక్షరాలు', ariaLargerText: 'పెద్ద అక్షరాలు', ariaLessLineSpacing: 'తక్కువ లైన్ అంతరం', ariaMoreLineSpacing: 'ఎక్కువ లైన్ అంతరం', ariaWhiteTheme: 'తెలుపు థీమ్', ariaCreamTheme: 'క్రీమ్ థీమ్', ariaBlackTheme: 'నలుపు థీమ్', ariaSpeed: 'వేగం' },
-  hi: { appTitle: 'ऑफ़लाइन EPUB रीडर', appSub: 'कोई भी किताब पढ़ें या सुनें — पूरी तरह ऑफ़लाइन, मुफ़्त, निजी।', openBook: '📖 किताब खोलें', openHint: 'EPUB या PDF — फ़ाइल आपके डिवाइस से बाहर नहीं जाती।', continueListening: 'सुनना जारी रखें', continue: '▶ जारी रखें', recentBooks: 'हाल की किताबें', noBooksYet: 'अभी कोई किताब नहीं। शुरू करने के लिए EPUB या PDF खोलें।', backup: '⬇ लाइब्रेरी बैकअप', restore: '⬆ लाइब्रेरी पुनर्स्थापित करें', storage: '🗄 भंडारण', voices: '🔊 आवाज़ें', languages: '🌐 भाषाएँ', chapters: 'अध्याय', bookmarks: 'बुकमार्क', highlights: 'हाइलाइट', searchPh: 'किताब में खोजें…', gotoPagePh: 'पृष्ठ #', go: 'जाएँ', playBelow: '▶ ज़ोर से पढ़ें', settings: 'सेटिंग्स', theme: 'थीम', themeBook: 'किताब का पन्ना', themeWhite: 'सफ़ेद', themeDark: 'अंधेरा', direction: 'पन्ने की दिशा', dirVertical: 'ऊर्ध्व पृष्ठ', dirHorizontal: 'क्षैतिज पलटें', font: 'फ़ॉन्ट', fontSerif: 'सेरिफ़ (किताब)', fontSans: 'सैन्स (साफ़)', fontTelugu: 'तेलुगु', fontSize: 'अक्षर आकार', lineSpacing: 'पंक्ति अंतर', voice: 'आवाज़', genre: 'शैली', moodFollow: 'मूड का पालन करें', sleepDefault: 'स्लीप टाइमर', off: 'बंद', largeText: 'बड़े अक्षर', highContrast: 'उच्च कंट्रास्ट', voiceNote: 'आपके फ़ोन की अपनी आवाज़ पढ़ती है — पूरी तरह ऑफ़लाइन, कोई सर्वर नहीं, कोई डाउनलोड नहीं। भारतीय आवाज़ों को प्राथमिकता मिलती है। किताब की भाषा अपने आप पहचानी जाती है।', exportHighlights: 'हाइलाइट निर्यात करें', edgeVoice: 'तेलुगु/हिंदी आवाज़', voiceFemale: 'महिला आवाज़', voiceMale: 'पुरुष आवाज़', nowMood: 'अभी:', mood: 'मूड', define: 'अर्थ', hear: '🔊 सुनें', highlight: '✎ हाइलाइट', copy: 'कॉपी', ariaBack: 'पीछे', ariaFocusMode: 'फ़ोकस मोड', ariaBookmark: 'बुकमार्क', ariaAddNote: 'नोट जोड़ें', ariaMenu: 'मेनू', ariaExitFocus: 'फ़ोकस मोड से बाहर निकलें', ariaPrevPage: 'पिछला पृष्ठ', ariaNextPage: 'अगला पृष्ठ', ariaPage: 'पृष्ठ', ariaPlayPause: 'चलाएँ या रोकें', ariaPrevSentence: 'पिछला वाक्य', ariaNextSentence: 'अगला वाक्य', ariaBack15: '15 सेकंड पीछे', ariaFwd15: '15 सेकंड आगे', ariaSmallerText: 'छोटे अक्षर', ariaLargerText: 'बड़े अक्षर', ariaLessLineSpacing: 'कम पंक्ति अंतर', ariaMoreLineSpacing: 'अधिक पंक्ति अंतर', ariaWhiteTheme: 'सफ़ेद थीम', ariaCreamTheme: 'क्रीम थीम', ariaBlackTheme: 'काली थीम', ariaSpeed: 'गति' }
+  en: { appTitle: 'Offline EPUB Reader', appSub: 'Read or listen to any book — fully offline, free, private.', openBook: '📖 Open a book', openHint: 'EPUB or PDF — the file never leaves your device.', continueListening: 'Continue listening', continue: '▶ Continue', recentBooks: 'Recent books', noBooksYet: 'No books yet. Open an EPUB or PDF to begin.', backup: '⬇ Backup library', restore: '⬆ Restore library', storage: '🗄 Storage', voices: '🔊 Voices', languages: '🌐 Languages', chapters: 'Chapters', bookmarks: 'Bookmarks', highlights: 'Highlights', searchPh: 'Search in book…', gotoPagePh: 'Page #', go: 'Go', playBelow: '▶ Read aloud', settings: 'Settings', theme: 'Theme', themeBook: 'Book page', themeWhite: 'White', themeDark: 'Dark', direction: 'Page direction', dirVertical: 'Vertical pages', dirHorizontal: 'Horizontal flip', font: 'Font', fontSerif: 'Serif (book)', fontSans: 'Sans (clean)', fontTelugu: 'Telugu', fontSize: 'Font size', lineSpacing: 'Line spacing', voice: 'Voice', genre: 'Genre', moodFollow: 'Follow mood', sleepDefault: 'Sleep timer default', off: 'Off', largeText: 'Large text', highContrast: 'High contrast', voiceNote: 'Your phone\u2019s own voice reads — fully offline, no servers, no downloads. Indian voices are preferred automatically. The book\u2019s language is detected automatically.', exportHighlights: 'Export highlights', edgeVoice: 'Telugu/Hindi voice', voiceFemale: 'Female voice', voiceMale: 'Male voice', nowMood: 'Now:', mood: 'Mood', define: 'Define', hear: '🔊 Hear', highlight: '✎ Highlight', copy: 'Copy', ariaBack: 'Back', ariaFocusMode: 'Focus mode', ariaBookmark: 'Bookmark', ariaAddNote: 'Add a note', ariaMenu: 'Menu', ariaExitFocus: 'Exit focus mode', ariaPrevPage: 'Previous page', ariaNextPage: 'Next page', ariaPage: 'Page', ariaPlayPause: 'Play or pause', ariaPrevSentence: 'Previous sentence', ariaNextSentence: 'Next sentence', ariaBack15: 'Back 15 seconds', ariaFwd15: 'Forward 15 seconds', ariaSmallerText: 'Smaller text', ariaLargerText: 'Larger text', ariaLessLineSpacing: 'Less line spacing', ariaMoreLineSpacing: 'More line spacing', ariaWhiteTheme: 'White theme', ariaCreamTheme: 'Cream theme', ariaBlackTheme: 'Black theme', ariaSpeed: 'Speed', ariaCarMode: 'Car mode', ariaNowPlaying: 'Now playing — tap to open the book', ariaStopListening: 'Stop listening' },
+  te: { appTitle: 'ఆఫ్‌లైన్ EPUB రీడర్', appSub: 'ఏ పుస్తకాన్నైనా చదవండి లేదా వినండి — పూర్తిగా ఆఫ్‌లైన్, ఉచితం, ప్రైవేట్.', openBook: '📖 పుస్తకం తెరవండి', openHint: 'EPUB లేదా PDF — ఫైల్ మీ పరికరాన్ని వదలదు.', continueListening: 'వినడం కొనసాగించండి', continue: '▶ కొనసాగించు', recentBooks: 'ఇటీవలి పుస్తకాలు', noBooksYet: 'ఇంకా పుస్తకాలు లేవు. ప్రారంభించడానికి EPUB లేదా PDF తెరవండి.', backup: '⬇ లైబ్రరీ బ్యాకప్', restore: '⬆ లైబ్రరీ పునరుద్ధరణ', storage: '🗄 నిల్వ', voices: '🔊 గొంతులు', languages: '🌐 భాషలు', chapters: 'అధ్యాయాలు', bookmarks: 'బుక్‌మార్కులు', highlights: 'హైలైట్లు', searchPh: 'పుస్తకంలో వెతకండి…', gotoPagePh: 'పేజీ #', go: 'వెళ్ళు', playBelow: '▶ బిగ్గరగా చదవండి', settings: 'సెట్టింగులు', theme: 'థీమ్', themeBook: 'పుస్తక పేజీ', themeWhite: 'తెలుపు', themeDark: 'చీకటి', direction: 'పేజీ దిశ', dirVertical: 'నిలువు పేజీలు', dirHorizontal: 'అడ్డంగా తిప్పండి', font: 'ఫాంట్', fontSerif: 'సెరిఫ్ (పుస్తకం)', fontSans: 'సాన్స్ (స్పష్టం)', fontTelugu: 'తెలుగు', fontSize: 'అక్షర పరిమాణం', lineSpacing: 'లైన్ అంతరం', voice: 'గొంతు', genre: 'శైలి', moodFollow: 'మూడ్ అనుసరించు', sleepDefault: 'స్లీప్ టైమర్', off: 'ఆపివేయి', largeText: 'పెద్ద అక్షరాలు', highContrast: 'అధిక కాంట్రాస్ట్', voiceNote: 'మీ ఫోన్ గొంతే చదువుతుంది — పూర్తిగా ఆఫ్‌లైన్, సర్వర్లు లేవు, డౌన్‌లోడ్లు లేవు. భారతీయ గొంతులకే ప్రాధాన్యత. పుస్తక భాష ఆటోమేటిక్‌గా గుర్తించబడుతుంది.', exportHighlights: 'హైలైట్లు ఎగుమతి', edgeVoice: 'తెలుగు/హిందీ గొంతు', voiceFemale: 'స్త్రీ గొంతు', voiceMale: 'పురుష గొంతు', nowMood: 'ఇప్పుడు:', mood: 'మూడ్', define: 'అర్థం', hear: '🔊 వినండి', highlight: '✎ హైలైట్', copy: 'కాపీ', ariaBack: 'వెనుకకు', ariaFocusMode: 'ఫోకస్ మోడ్', ariaBookmark: 'బుక్‌మార్క్', ariaAddNote: 'గమనిక జోడించండి', ariaMenu: 'మెనూ', ariaExitFocus: 'ఫోకస్ మోడ్ నుండి బయటకు', ariaPrevPage: 'మునుపటి పేజీ', ariaNextPage: 'తదుపరి పేజీ', ariaPage: 'పేజీ', ariaPlayPause: 'ప్లే లేదా పాజ్', ariaPrevSentence: 'మునుపటి వాక్యం', ariaNextSentence: 'తదుపరి వాక్యం', ariaBack15: '15 సెకన్లు వెనుకకు', ariaFwd15: '15 సెకన్లు ముందుకు', ariaSmallerText: 'చిన్న అక్షరాలు', ariaLargerText: 'పెద్ద అక్షరాలు', ariaLessLineSpacing: 'తక్కువ లైన్ అంతరం', ariaMoreLineSpacing: 'ఎక్కువ లైన్ అంతరం', ariaWhiteTheme: 'తెలుపు థీమ్', ariaCreamTheme: 'క్రీమ్ థీమ్', ariaBlackTheme: 'నలుపు థీమ్', ariaSpeed: 'వేగం', ariaCarMode: 'కార్ మోడ్', ariaNowPlaying: 'ఇప్పుడు ప్లే అవుతోంది, పుస్తకం తెరవడానికి నొక్కండి', ariaStopListening: 'వినడం ఆపండి' },
+  hi: { appTitle: 'ऑफ़लाइन EPUB रीडर', appSub: 'कोई भी किताब पढ़ें या सुनें — पूरी तरह ऑफ़लाइन, मुफ़्त, निजी।', openBook: '📖 किताब खोलें', openHint: 'EPUB या PDF — फ़ाइल आपके डिवाइस से बाहर नहीं जाती।', continueListening: 'सुनना जारी रखें', continue: '▶ जारी रखें', recentBooks: 'हाल की किताबें', noBooksYet: 'अभी कोई किताब नहीं। शुरू करने के लिए EPUB या PDF खोलें।', backup: '⬇ लाइब्रेरी बैकअप', restore: '⬆ लाइब्रेरी पुनर्स्थापित करें', storage: '🗄 भंडारण', voices: '🔊 आवाज़ें', languages: '🌐 भाषाएँ', chapters: 'अध्याय', bookmarks: 'बुकमार्क', highlights: 'हाइलाइट', searchPh: 'किताब में खोजें…', gotoPagePh: 'पृष्ठ #', go: 'जाएँ', playBelow: '▶ ज़ोर से पढ़ें', settings: 'सेटिंग्स', theme: 'थीम', themeBook: 'किताब का पन्ना', themeWhite: 'सफ़ेद', themeDark: 'अंधेरा', direction: 'पन्ने की दिशा', dirVertical: 'ऊर्ध्व पृष्ठ', dirHorizontal: 'क्षैतिज पलटें', font: 'फ़ॉन्ट', fontSerif: 'सेरिफ़ (किताब)', fontSans: 'सैन्स (साफ़)', fontTelugu: 'तेलुगु', fontSize: 'अक्षर आकार', lineSpacing: 'पंक्ति अंतर', voice: 'आवाज़', genre: 'शैली', moodFollow: 'मूड का पालन करें', sleepDefault: 'स्लीप टाइमर', off: 'बंद', largeText: 'बड़े अक्षर', highContrast: 'उच्च कंट्रास्ट', voiceNote: 'आपके फ़ोन की अपनी आवाज़ पढ़ती है — पूरी तरह ऑफ़लाइन, कोई सर्वर नहीं, कोई डाउनलोड नहीं। भारतीय आवाज़ों को प्राथमिकता मिलती है। किताब की भाषा अपने आप पहचानी जाती है।', exportHighlights: 'हाइलाइट निर्यात करें', edgeVoice: 'तेलुगु/हिंदी आवाज़', voiceFemale: 'महिला आवाज़', voiceMale: 'पुरुष आवाज़', nowMood: 'अभी:', mood: 'मूड', define: 'अर्थ', hear: '🔊 सुनें', highlight: '✎ हाइलाइट', copy: 'कॉपी', ariaBack: 'पीछे', ariaFocusMode: 'फ़ोकस मोड', ariaBookmark: 'बुकमार्क', ariaAddNote: 'नोट जोड़ें', ariaMenu: 'मेनू', ariaExitFocus: 'फ़ोकस मोड से बाहर निकलें', ariaPrevPage: 'पिछला पृष्ठ', ariaNextPage: 'अगला पृष्ठ', ariaPage: 'पृष्ठ', ariaPlayPause: 'चलाएँ या रोकें', ariaPrevSentence: 'पिछला वाक्य', ariaNextSentence: 'अगला वाक्य', ariaBack15: '15 सेकंड पीछे', ariaFwd15: '15 सेकंड आगे', ariaSmallerText: 'छोटे अक्षर', ariaLargerText: 'बड़े अक्षर', ariaLessLineSpacing: 'कम पंक्ति अंतर', ariaMoreLineSpacing: 'अधिक पंक्ति अंतर', ariaWhiteTheme: 'सफ़ेद थीम', ariaCreamTheme: 'क्रीम थीम', ariaBlackTheme: 'काली थीम', ariaSpeed: 'गति', ariaCarMode: 'कार मोड', ariaNowPlaying: 'अभी चल रहा है, किताब खोलने के लिए टैप करें', ariaStopListening: 'सुनना बंद करें' }
 };
 function browserUiLang() {
   const l = (navigator.language || 'en').toLowerCase();
@@ -1122,7 +1251,7 @@ const SETTINGS_KEY = 'epubreader.settings.v1';
    chapter open), defPreview (auto-show definition on selection),
    offlineDict (offline dictionary on/off), brightness (30–100),
    brightnessOn, nightLight. */
-const defaults = { theme: 'book', direction: 'horizontal', font: 'serif', fontSize: 3, lineSpacing: 2, uiLang: 'en', moodFollow: true, sleepDefault: 0, largeText: false, highContrast: false, align: 'default', page3d: true, volumeKeys: false, autoReadAloud: false, defPreview: true, offlineDict: true, brightness: 100, brightnessOn: false, nightLight: false, twoPage: true, edgeVoice: 'female', enVoice: 'device', tehiVoice: 'device' };
+const defaults = { theme: 'book', direction: 'horizontal', font: 'serif', fontSize: 3, lineSpacing: 2, uiLang: 'en', moodFollow: true, sleepDefault: 0, largeText: false, highContrast: false, align: 'default', page3d: true, volumeKeys: false, autoReadAloud: false, defPreview: true, offlineDict: true, brightness: 100, brightnessOn: false, nightLight: false, twoPage: true, emotion: true, edgeVoice: 'female', enVoice: 'device', tehiVoice: 'device' };
 let settings = Object.assign({}, defaults);
 try { const s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}'); settings = Object.assign({}, defaults, s); } catch (e) {}
 function saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {} }
@@ -1321,7 +1450,7 @@ function onFlipResize(entries) {
   }
   flipLastW = w; flipLastH = h;
   clearTimeout(flipROTimer);
-  flipROTimer = setTimeout(() => { if (state.meta && settings.direction === 'horizontal') paginate(); }, 120);
+  flipROTimer = setTimeout(() => { if (state.meta && settings.direction === 'horizontal') paginate(); }, 60);
 }
 
 /* ---------------- moods & genres (spec §7) ---------------- */
@@ -1513,6 +1642,13 @@ const GT_CHUNK_CHARS = 150;
 const GT_MIN_GAP_MS = 300;        // throttle between Google requests (no 403)
 const GT_FETCH_TIMEOUT_MS = 20000; // v3.1: fail a hung sentence in 20s (was 60s). On a slow-but-working link canplaythrough fires well before this; only a dead/hung link waits it out, and the bar must not sit at 0% for minutes.
 const GT_CHARS_PER_SEC = 10.5;    // measured: ~130 chars -> ~11.4s of audio
+/* v3.13.7: Google baseline pace per language (user approved Telugu 1.3x
+   sample 2026-12-26). Measured raw Google pace: te 10.6 cps, hi 10.2 cps
+   (slow -> 1.30 lift = ~13.5 cps natural), en-IN 12.8 cps (already
+   natural ~143 wpm -> 1.10 only, 1.30 would rush ~186 wpm).
+   Baseline multiplies the user's speed setting; pitch preserved. */
+const GOOGLE_BASE_LIFT = { te: 1.30, hi: 1.30, en: 1.10 };
+function googleBaseLift(lang) { return GOOGLE_BASE_LIFT[langCode(lang)] || 1.15; }
 let gtLastFetchAt = 0;
 
 function langCode(lang) { return (lang || 'en').toLowerCase().slice(0, 2); }
@@ -2193,7 +2329,7 @@ async function warmEnglishChapter(chIdx, token) {
     while (state.playing && token === VOICE_PREP.token) await sleep(2000); // v3.9.9: never compete with live playback
     const sn = sentences[i];
     if (!sn || sn.image) continue;
-    const clean = stripEmojiForSpeech(sn.text || '');
+    const clean = sanitizeForSpeech(sn.text || '', 'en');
     if (!hasSpeakable(clean)) continue;
     const rate = rateFor(sn);
     if (await kokoroAudioCached(clean, voice, rate)) continue;
@@ -2231,7 +2367,7 @@ async function warmEnglishBook(token) {
    offline; if the worker is not active the audio still plays direct. */
 function googleTtsUrl(text, lang) {
   const lc = langCode(lang);
-  const params = new URLSearchParams({ ie: 'UTF-8', tl: lc === 'hi' ? 'hi' : (lc === 'en' ? 'en-IN' : 'te'), client: 'tw-ob', total: '1', idx: '0', textlen: String(text.length), q: text });
+  const params = new URLSearchParams({ ie: 'UTF-8', tl: googleLangTag(lc), client: 'tw-ob', total: '1', idx: '0', textlen: String(text.length), q: text });
   return 'https://translate.google.com/translate_tts?' + params.toString();
 }
 function gtEstimateSec(text) {
@@ -2373,13 +2509,15 @@ function gtPrepare(key, text, lang) {
 /* Play one prepared Google sentence through its pooled audio element.
    Resolves true when it ends, false if cancelled. Never hangs: a watchdog
    resolves it from the real duration (or the estimate) if 'ended' never fires. */
-async function gtPlay(slot, text, rate, token) {
+async function gtPlay(slot, text, rate, token, lang) {
   const a = slot.el;
   const est = gtEstimateSec(text);
   const dur = (a.duration && isFinite(a.duration) && a.duration > 0) ? a.duration : est;
-  // v3.7.1: same base-pace lift as Edge (Google's default tempo is the
-  // slow ~105 wpm the lift was calibrated against).
-  const playDur = dur / clamp(rate * EDGE_BASE_LIFT, 0.5, 2.6);
+  // v3.13.7: per-language Google baseline (te/hi 1.30, en 1.10) x user
+  // speed. Highlight timing derives from this actual playback rate, and
+  // sentence advance waits for the real 'ended' event below.
+  const lift = googleBaseLift(lang);
+  const playDur = dur / clamp(rate * lift, 0.5, 2.6);
   const words = String(text || '').split(/\s+/).filter(Boolean);
   const perWord = words.length ? playDur / words.length : playDur;
   clearTimeout(NEURAL.wordTimer);
@@ -2393,7 +2531,7 @@ async function gtPlay(slot, text, rate, token) {
     if (elapsed < playDur + 0.2) NEURAL.wordTimer = setTimeout(tick, 60);
   };
   NEURAL.wordTimer = setTimeout(tick, 30);
-  a.playbackRate = clamp(rate * EDGE_BASE_LIFT, 0.5, 2.6);
+  a.playbackRate = clamp(rate * lift, 0.5, 2.6);
   try { a.preservesPitch = true; } catch (e) {}
   // v3.8.3: record the rate ACTUALLY applied + native duration, so the
   // timing report can prove whether speed settings reach the audio.
@@ -2755,8 +2893,12 @@ async function synthesizeGoogle(clean, lang, opts) {
     const key = gtSentenceKey(opts.keyChapter != null ? opts.keyChapter : state.currentChapter, opts.keyIdx != null ? opts.keyIdx : state.sentenceIndex) + '::c' + i;
     return { slot: gtAudioFor(key, googleTtsUrl(c, lang)), text: c, duration: gtEstimateSec(c) };
   });
-  await Promise.all(parts.map(part => gtPrepare(part.slot.key, part.text, lang).catch(() => false)));
+  const prepared = await Promise.all(parts.map(part => gtPrepare(part.slot.key, part.text, lang).catch(() => false)));
   if (opts.cancelled && opts.cancelled()) throw new Error('cancelled');
+  // v3.13.5: a clip whose audio never buffered is NOT a natural clip —
+  // signal failure so routing falls to Piper/device instead of the
+  // caller guessing from readyState (which rejected good clips too).
+  if (!prepared.some(Boolean)) throw new Error('google-audio-unavailable');
   const duration = parts.reduce((a, p) => a + p.duration, 0);
   return { format: 'gt', parts, duration };
 }
@@ -2772,15 +2914,25 @@ function refreshDeviceVoices() {
 }
 function deviceVoiceFor(lang, indianOnly) {
   if (!window.speechSynthesis) return null;
-  if (!DEVICE_VOICES.length) refreshDeviceVoices();
+  refreshDeviceVoices(); // v3.10.7: always fresh — a voice changed in phone Settings (Accessibility) must reflect here
   const code = langCode(lang);
   const matches = DEVICE_VOICES.filter(v => v.lang && v.lang.toLowerCase().indexOf(code) === 0);
   if (!matches.length) return null;
-  // Indian voices first (en-IN / te-IN / hi-IN), local (offline) first.
+  // v3.10.15: the voice picked inside the app (Voices panel) wins —
+  // Android Chrome does not reliably report the Accessibility
+  // choice to web pages, so the app now lets him choose directly.
+  const picked = settings.voicePick && settings.voicePick[code];
+  if (picked) { const pv = matches.find(v => v.name === picked); if (pv) return pv; }
+  // The voice the user picked in phone Settings wins for its language.
+  const userPick = matches.find(v => v.default);
+  if (userPick) return userPick;
+  // Otherwise select by region: Indian voices first (en-IN / te-IN / hi-IN), local (offline) first.
+  const reg = regionInfo().region.toLowerCase();
+  const regional = matches.filter(v => v.lang.toLowerCase() === code + '-' + reg);
   const indian = matches.filter(v => v.lang.toLowerCase() === code + '-in');
-  const pool = indian.length ? indian : (indianOnly ? [] : matches);
+  const pool = regional.length ? regional : (indian.length ? indian : (indianOnly ? [] : matches));
   if (!pool.length) return null;
-  return pool.find(v => v.localService) || pool.find(v => v.default) || pool[0];
+  return pool.find(v => v.localService) || pool[0];
 }
 function deviceChunks(text) {
   const words = String(text || '').split(/\s+/).filter(Boolean);
@@ -2792,7 +2944,7 @@ function deviceChunks(text) {
   if (cur) chunks.push(cur);
   return chunks.length ? chunks : [String(text || '')];
 }
-function devicePlayPart(text, voice, rate, token) {
+function devicePlayPart(text, voice, rate, token, pitch) {
   return new Promise((resolve) => {
     if (!window.speechSynthesis) { resolve(false); return; }
     const words = String(text || '').split(/\s+/).filter(Boolean);
@@ -2801,7 +2953,7 @@ function devicePlayPart(text, voice, rate, token) {
     const u = new SpeechSynthesisUtterance(text);
     if (voice) { u.voice = voice; u.lang = voice.lang; }
     u.rate = clamp((rate || 1) * 0.85, 0.5, 2.5); // v3.10.5: device voices run fast — 1x now feels like natural reading pace
-    u.pitch = 1;
+    u.pitch = clamp(pitch || 1, 0.7, 1.4);
     let done = false;
     const keepAlive = setInterval(() => {
       if (token !== NEURAL.playToken) { clearInterval(keepAlive); return; }
@@ -2821,38 +2973,371 @@ function devicePlayPart(text, voice, rate, token) {
     try { speechSynthesis.speak(u); } catch (e) { finish(false); }
   });
 }
+/* ---------------- hybrid voices (v3.13.0, user 2026-12-26) ----------------
+   Online = natural voice (Google cached audio / downloaded Piper),
+   offline = device voice floor. Playback NEVER waits: a natural clip
+   that is not ready inside the foreground budget falls back to the
+   device voice for that sentence; prefetch makes the next sentences
+   natural. Piper models download ONCE (opt-in, background, progress,
+   cancel), live in their own cache that hard-refresh/clear-cache keep,
+   and load once per session in a worker. */
+const PIPER_CACHE = 'piper-voices-v1';
+const PIPER_VOICES = [
+  { id: 'padmavathi', lang: 'te', name: 'Padmavathi (female)', mb: 64, speakers: 1,
+    url: 'https://huggingface.co/rhasspy/piper-voices/resolve/main/te/te_IN/padmavathi/medium/te_IN-padmavathi-medium.onnx',
+    credit: 'Dataset: AI4Bharat IndicVoices-R, CC-BY-4.0. Trained by PravalX.' },
+  { id: 'venkatesh', lang: 'te', name: 'Venkatesh (male)', mb: 64, speakers: 1,
+    url: 'https://huggingface.co/rhasspy/piper-voices/resolve/main/te/te_IN/venkatesh/medium/te_IN-venkatesh-medium.onnx',
+    credit: 'Dataset: AI4Bharat IndicVoices-R, CC-BY-4.0. Trained by PravalX.' },
+  { id: 'google', lang: 'te', name: 'Google Telugu (39 voices)', mb: 77, speakers: 39,
+    url: 'https://huggingface.co/rhasspy/piper-voices/resolve/main/te/te_IN/google/medium/te_IN-google-medium.onnx',
+    credit: 'Dataset: Google crowdsourced Telugu speech (OpenSLR 66), CC BY-SA 4.0.' },
+];
+const PIPER_RUNTIME_MB = 29; // onnxruntime wasm + espeak-ng data, once
+const piperState = { downloaded: {}, downloading: {}, worker: null, loadedId: '', cfg: null, seq: 0, pending: new Map(), queue: Promise.resolve(), failed: false };
+function voiceChoiceFor(code) {
+  const c = settings.voiceChoice && settings.voiceChoice[code];
+  return c || 'auto';
+}
+function regionInfo() {
+  // Timezone is primary (phone language often defaults to US English).
+  let tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  if (settings.regionOverride) return { region: settings.regionOverride, tz, source: 'manual' };
+  if (tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta') return { region: 'IN', tz, source: 'timezone' };
+  const m = { 'Asia/Dhaka': 'BD', 'Asia/Karachi': 'PK', 'Asia/Colombo': 'LK', 'Asia/Kathmandu': 'NP',
+    'Europe/London': 'GB', 'Australia/Sydney': 'AU', 'Australia/Melbourne': 'AU', 'Pacific/Auckland': 'NZ',
+    'America/Toronto': 'CA', 'Africa/Johannesburg': 'ZA', 'Asia/Singapore': 'SG', 'Asia/Dubai': 'AE' };
+  if (m[tz]) return { region: m[tz], tz, source: 'timezone' };
+  if (/^America\//.test(tz)) return { region: 'US', tz, source: 'timezone' };
+  if (/^Europe\//.test(tz)) return { region: 'GB', tz, source: 'timezone' };
+  if (/^Australia\//.test(tz)) return { region: 'AU', tz, source: 'timezone' };
+  return { region: 'IN', tz, source: 'default' };
+}
+function googleLangTag(code) {
+  if (code === 'hi') return 'hi';
+  if (code === 'te') return 'te';
+  return 'en-' + regionInfo().region; // region-matched English, e.g. en-IN
+}
+const GOOGLE_TE_SPEAKERS = ['tef_05691','tef_08318','tef_01908','tef_05994','tef_06625','tef_04261','tef_04830','tef_07789','tef_09281','tef_03689','tef_06869','tef_05705','tef_05181','tef_09935','tef_08664','tef_04213','tef_06008','tef_03910','tef_01033','tef_06566','tef_05484','tef_08712','tef_06928','tef_02828','tem_00682','tem_03338','tem_04272','tem_09015','tem_02812','tem_08680','tem_06359','tem_02769','tem_07220','tem_00974','tem_05479','tem_05425','tem_09222','tem_04771','tem_08377'];
+let googleTeOpen = false;
+function googleTeName(i){ return i < 24 ? 'Female voice ' + (i+1) : 'Male voice ' + (i-23); }
+async function piperDownloaded(id) {
+  // v3.13.5: only cache TRUE — a cached false (checked before the
+  // download landed) made offline routing skip a downloaded voice.
+  if (piperState.downloaded[id]) return true;
+  try {
+    const cache = await caches.open(PIPER_CACHE);
+    const v = PIPER_VOICES.find(x => x.id === id);
+    const hit = v && await cache.match(v.url);
+    piperState.downloaded[id] = !!hit;
+  } catch (e) { piperState.downloaded[id] = false; }
+  return piperState.downloaded[id];
+}
+async function piperDownload(voice, onProgress) {
+  if (piperState.downloading[voice.id]) return piperState.downloading[voice.id];
+  const job = (async () => {
+    try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) {}
+    try {
+      const est = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null;
+      if (est && est.quota && est.usage != null && (est.quota - est.usage) < (voice.mb + PIPER_RUNTIME_MB + 20) * 1048576)
+        throw new Error('Not enough free storage for this voice.');
+    } catch (e) { if (e && /storage/.test(e.message)) throw e; }
+    const ctrl = new AbortController();
+    piperState['abort_' + voice.id] = ctrl;
+    const res = await fetch(voice.url, { signal: ctrl.signal });
+    if (!res.ok || !res.body) throw new Error('Download failed (' + res.status + ')');
+    const total = +res.headers.get('content-length') || voice.mb * 1048576;
+    const reader = res.body.getReader();
+    const chunks = []; let done = 0;
+    for (;;) {
+      const { done: fin, value } = await reader.read();
+      if (fin) break;
+      chunks.push(value); done += value.length;
+      if (onProgress) onProgress(done, total);
+    }
+    const blob = new Blob(chunks, { type: 'application/octet-stream' });
+    if (blob.size < 1000000) throw new Error('Download incomplete — try again.');
+    const cache = await caches.open(PIPER_CACHE);
+    await cache.put(voice.url, new Response(blob));
+    // config alongside, same cache
+    try { const c = await fetch(voice.url + '.json'); if (c.ok) await cache.put(voice.url + '.json', c); } catch (e) {}
+    piperState.downloaded[voice.id] = true;
+    return true;
+  })();
+  piperState.downloading[voice.id] = job;
+  try { return await job; } finally { delete piperState.downloading[voice.id]; }
+}
+async function piperDelete(voice) {
+  try {
+    const cache = await caches.open(PIPER_CACHE);
+    await cache.delete(voice.url); await cache.delete(voice.url + '.json');
+  } catch (e) {}
+  piperState.downloaded[voice.id] = false;
+  if (piperState.loadedId === voice.id) { piperState.loadedId = ''; }
+}
+async function piperWorker() {
+  if (piperState.worker) return piperState.worker;
+  if (piperState.workerPromise) return piperState.workerPromise;
+  piperState.workerPromise = (async () => {
+  const [ortJs, phonJs] = await Promise.all([
+    fetch('https://cdnjs.cloudflare.com/ajax/libs/onnxruntime-web/1.18.0/ort.min.js').then(r => { if (!r.ok) throw new Error('runtime download failed'); return r.text(); }),
+    fetch('https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize.js').then(r => { if (!r.ok) throw new Error('runtime download failed'); return r.text(); }),
+  ]);
+  const code = ortJs + '\n;' + phonJs + '\n;' + `
+    let sess=null, cfg=null, phon=null;
+    async function ensurePhon(){
+      if(phon) return phon;
+      phon=await createPiperPhonemize({
+        locateFile:f=>f.endsWith('.wasm')?'https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize.wasm':f.endsWith('.data')?'https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize.data':f,
+        print:t=>{try{self.__ids=JSON.parse(t).phoneme_ids}catch(e){}},
+        printErr:()=>{}});
+      return phon;
+    }
+    self.onmessage=async e=>{
+      const m=e.data;
+      try{
+        if(m.type==='load'){
+          cfg=m.cfg;
+          ort.env.wasm.numThreads=1;
+          ort.env.wasm.wasmPaths='https://cdnjs.cloudflare.com/ajax/libs/onnxruntime-web/1.18.0/';
+          sess=await ort.InferenceSession.create(m.model,{executionProviders:['wasm']});
+          await ensurePhon();
+          self.postMessage({id:m.id,ok:true});
+        }else if(m.type==='synth'){
+          if(!sess) throw new Error('voice not loaded');
+          const ph=await ensurePhon();
+          self.__ids=null;
+          ph.callMain(['-l',cfg.espeak.voice,'--input',JSON.stringify([{text:m.text}]),'--espeak_data','/espeak-ng-data']);
+          const raw=self.__ids; if(!raw||!raw.length) throw new Error('no phonemes');
+          // v3.13.3: piper_phonemize ids already carry BOS/pad/EOS.
+          // Re-adding them doubled the sequence (17.8s vs 9.5s for the
+          // same text) — slow, muffled, garbled narration on the phone.
+          const ids=raw;
+          const feeds={input:new ort.Tensor('int64',BigInt64Array.from(ids.map(BigInt)),[1,ids.length]),
+            input_lengths:new ort.Tensor('int64',BigInt64Array.from([BigInt(ids.length)]),[1]),
+            scales:new ort.Tensor('float32',Float32Array.from([cfg.inference.noise_scale*(m.noiseMul||1),(cfg.inference.length_scale||1)/((m.rate||1)*1.30),cfg.inference.noise_w*(m.noiseMul||1)]),[3])};
+          if(sess.inputNames.includes('sid')) feeds.sid=new ort.Tensor('int64',BigInt64Array.from([BigInt(m.speaker||0)]),[1]);
+          const res=await sess.run(feeds);
+          const audio=res[sess.outputNames[0]].data;
+          const out=Float32Array.from(audio);
+          self.postMessage({id:m.id,ok:true,samples:out,sampleRate:cfg.audio.sample_rate},[out.buffer]);
+        }
+      }catch(err){ self.postMessage({id:m.id,ok:false,error:String(err&&err.message||err)}); }
+    };`;
+  const w = new Worker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })));
+  return w;
+  })();
+  try { piperState.worker = await piperState.workerPromise; } catch (e) { piperState.workerPromise = null; throw e; }
+  const w = piperState.worker;
+  w.onmessage = e => {
+    const p = piperState.pending.get(e.data.id);
+    if (!p) return;
+    piperState.pending.delete(e.data.id);
+    if (e.data.ok) p.resolve(e.data); else p.reject(new Error(e.data.error || 'piper failed'));
+  };
+  w.onerror = () => { piperState.failed = true; };
+  piperState.worker = w;
+  return w;
+}
+async function piperCall(msg, transfer, timeoutMs) {
+  const worker = await piperWorker();
+  return new Promise((resolve, reject) => {
+    const id = ++piperState.seq;
+    const timer = setTimeout(() => { piperState.pending.delete(id); reject(new Error('piper timeout')); }, timeoutMs || 60000);
+    piperState.pending.set(id, { resolve: v => { clearTimeout(timer); resolve(v); }, reject: e => { clearTimeout(timer); reject(e); } });
+    worker.postMessage(Object.assign({ id }, msg), transfer || []);
+  });
+}
+async function piperEnsureLoaded(voice) {
+  if (piperState.loadedId === voice.id) return true;
+  if (piperState.failed) throw new Error('piper unavailable');
+  const cache = await caches.open(PIPER_CACHE);
+  const hit = await cache.match(voice.url);
+  if (!hit) throw new Error('voice not downloaded');
+  let cfg = null;
+  const cfgHit = await cache.match(voice.url + '.json');
+  if (cfgHit) cfg = await cfgHit.json().catch(() => null);
+  if (!cfg) { const r = await fetch(voice.url + '.json'); cfg = await r.json(); }
+  const model = await hit.arrayBuffer();
+  await piperCall({ type: 'load', model, cfg }, [model], 120000);
+  piperState.loadedId = voice.id;
+  piperState.cfg = cfg;
+  return true;
+}
+function compressSilences(smp, sampleRate, maxMs) {
+  const frame = Math.max(1, Math.round(sampleRate * 0.01));
+  const maxFrames = Math.max(1, Math.round(maxMs / 10));
+  const out = []; let sil = 0;
+  for (let i = 0; i < smp.length; i += frame) {
+    const end = Math.min(smp.length, i + frame);
+    let sum = 0; for (let j = i; j < end; j++) sum += smp[j] * smp[j];
+    const rms = Math.sqrt(sum / (end - i));
+    if (rms < 0.012) { sil++; if (sil > maxFrames) continue; }
+    else sil = 0;
+    out.push(smp.slice(i, end));
+  }
+  const total = out.reduce((a, c) => a + c.length, 0);
+  const res = new Float32Array(total); let off = 0;
+  for (const c of out) { res.set(c, off); off += c.length; }
+  return res;
+}
+function piperSynth(voice, text, rate, emo) {
+  // Serial queue: one synthesis at a time, never a pile-up.
+  const run = async () => {
+    await piperEnsureLoaded(voice);
+    const speaker = voice.id === 'google' ? (settings.piperGoogleSpeaker || 0) : 0;
+    const r = await piperCall({ type: 'synth', text, rate: clamp(rate || 1, 0.6, 1.8), speaker, noiseMul: emo ? emo.noise : 1 }, [], 90000);
+    // v3.13.3: trim synth silence (sentence gaps) + peak-normalize gain
+    // (phone narration measured -24 LUFS, half the sample loudness).
+    let smp = r.samples, lo = 0, hi = smp.length;
+    while (lo < hi && Math.abs(smp[lo]) < 0.01) lo++;
+    while (hi > lo && Math.abs(smp[hi - 1]) < 0.01) hi--;
+    lo = Math.max(0, lo - 660); hi = Math.min(smp.length, hi + 660); // keep 30ms breath
+    smp = smp.slice(lo, hi);
+    // v3.13.6 audiobook prosody: Piper leaves 0.25-0.6s silences between
+    // words/clauses (measured 27% silence in phone narration). Compress
+    // any internal silence to at most 180ms so words flow joined, like a
+    // human narrator; breath pauses live between sentences, not words.
+    smp = compressSilences(smp, r.sampleRate, 180);
+    let peak = 0; for (let i = 0; i < smp.length; i++) peak = Math.max(peak, Math.abs(smp[i]));
+    if (peak > 0.05) { const g = Math.min(3, (0.89 * (emo ? emo.gain : 1)) / peak); for (let i = 0; i < smp.length; i++) smp[i] *= g; }
+    return { format: 'pcm', samples: smp, sampleRate: r.sampleRate, duration: smp.length / r.sampleRate };
+  };
+  const p = piperState.queue.then(run, run);
+  piperState.queue = p.catch(() => {});
+  return p;
+}
+function deviceClip(clean, lang) {
+  const dv = deviceVoiceFor(lang);
+  if (!dv) return null;
+  return { format: 'device', text: clean, voice: dv, duration: Math.max(1, clean.length / 15) };
+}
+function raceBudget(promise, ms) {
+  return Promise.race([promise, new Promise((_, rej) => setTimeout(() => rej(new Error('budget')), ms))]);
+}
+async function downloadedPiperFor(code, preferredId) {
+  // v3.13.5: ANY downloaded Piper voice for the language counts in Auto
+  // (preferred/piperAutoId first) — before, Auto offline skipped Piper
+  // entirely when piperAutoId was unset and went straight to device.
+  const order = [];
+  if (preferredId) order.push(preferredId);
+  if (settings.piperAutoId && order.indexOf(settings.piperAutoId) < 0) order.push(settings.piperAutoId);
+  for (const v of PIPER_VOICES) if (v.lang === code && order.indexOf(v.id) < 0) order.push(v.id);
+  for (const id of order) {
+    const voice = PIPER_VOICES.find(v => v.id === id && v.lang === code);
+    if (voice && await piperDownloaded(voice.id)) return voice;
+  }
+  return null;
+}
+
+/* v3.13.10 pace tune (user: too slow): Piper baseline 1.30x, emotion
+   slowdowns shallower, pauses shorter. v3.13.9 emotion reading layer (user 2026-12-26): narration prosody
+   director + Settings ON/OFF (default ON, persisted; OFF = plain
+   reading exactly as before). Subtle, lively, never cartoonish:
+   dialogue distinct, question pitch up, exclamation energy, suspense
+   slow+pause, mood keywords te/hi/en soften/tense the line. User speed
+   stays the base; emotion is a small multiplier around it, smoothed
+   between sentences so transitions never jump. Honest limit: Piper/
+   Google emotion range is narrow — this directs pace/pitch/pause/
+   gain/noise, it cannot create real human feeling. */
+const EMO_LEX = {
+  sad: ['దుఃఖ','బాధ','కన్నీ','ఏడుపు','విషాద',' ఒంటరి','दुख','आँसू','रोना','उदास','sad','tears','cried','sorrow','lonely','grief'],
+  fear: ['భయ','వణుకు','అదిరి','చీకటి','दर','डर','काँप','अंधेर','afraid','fear','trembl','darkness','terrified'],
+  anger: ['కోప','అరిచా','గర్జి','गुस्स','चिल्ला','anger','angry','shouted','furious'],
+  joy: ['సంతోష','నవ్వు','ఆనంద','खुश','हँस','आनंद','happy','laugh','joy','smiled'],
+  love: ['ప్రేమ','గుండె','ప్రియ','प्यार','दिल','मोहब्बत','love','heart','beloved'],
+  suspense: ['రహస్య','అనుమాన','ఎవరు','ఏమిటి','रहस्य','शक','कौन','secret','mystery','suddenly','whispered']
+};
+const EMO_PREV = { rate: 1, pitch: 1, gain: 1 };
+function emotionFor(text, meta) {
+  const plain = { kind: 'plain', rate: 1, pitch: 1, pause: null, gain: 1, noise: 1 };
+  if (settings.emotion === false) return plain;
+  const t = String(text || '');
+  const m = meta || {};
+  let e = null;
+  if (m.heading) e = { kind: 'heading', rate: 0.98, pitch: 1.0, pause: 550, gain: 1.0, noise: 1.0 };
+  else if (/గుసగుస|మెల్లగా అన్న|फुसफुस|धीरे से कहा|whisper/i.test(t)) e = { kind: 'whisper', rate: 0.97, pitch: 0.96, pause: 320, gain: 0.82, noise: 0.92 };
+  else if (/!{2,}/.test(t) || (/[A-Z]{4,}/.test(t) && t === t.toUpperCase())) e = { kind: 'shout', rate: 1.08, pitch: 1.14, pause: 260, gain: 1.0, noise: 1.06 };
+  else if (/\?|？/.test(t)) e = { kind: 'question', rate: 1.0, pitch: 1.12, pause: 300, gain: 1.0, noise: 1.02 };
+  else if (/!/.test(t)) e = { kind: 'exclaim', rate: 1.06, pitch: 1.10, pause: 280, gain: 1.0, noise: 1.05 };
+  else if (/\.\.\.|…/.test(t) || m.reveal) e = { kind: 'suspense', rate: 0.96, pitch: 0.97, pause: 380, gain: 0.94, noise: 0.96 };
+  else {
+    for (const kind of Object.keys(EMO_LEX)) {
+      if (EMO_LEX[kind].some(w => t.indexOf(w) >= 0)) {
+        e = { sad: { rate: 0.97, pitch: 0.96, pause: 340, gain: 0.90, noise: 0.94 },
+              fear: { rate: 0.98, pitch: 1.04, pause: 330, gain: 0.92, noise: 1.03 },
+              anger: { rate: 1.07, pitch: 1.08, pause: 260, gain: 1.0, noise: 1.05 },
+              joy: { rate: 1.05, pitch: 1.08, pause: 280, gain: 1.0, noise: 1.03 },
+              love: { rate: 0.98, pitch: 1.03, pause: 320, gain: 0.96, noise: 0.98 },
+              suspense: { rate: 0.97, pitch: 0.98, pause: 380, gain: 0.94, noise: 0.97 } }[kind];
+        e.kind = kind; break;
+      }
+    }
+    if (!e && (/["“”'‘’]/.test(t) || m.mood === 'dialogue')) e = { kind: 'dialogue', rate: 1.02, pitch: 1.05, pause: 220, gain: 1.0, noise: 1.02 };
+    if (!e) e = { kind: 'neutral', rate: 1, pitch: 1, pause: 260, gain: 1, noise: 1 };
+  }
+  // Smooth toward target so consecutive sentences never jump.
+  e.rate = EMO_PREV.rate + (e.rate - EMO_PREV.rate) * 0.65;
+  e.pitch = EMO_PREV.pitch + (e.pitch - EMO_PREV.pitch) * 0.65;
+  e.gain = EMO_PREV.gain + (e.gain - EMO_PREV.gain) * 0.65;
+  EMO_PREV.rate = e.rate; EMO_PREV.pitch = e.pitch; EMO_PREV.gain = e.gain;
+  return e;
+}
+/* v3.13.5 routing (user 2026-12-26) — first sentence must use the
+   right voice, not device fallback:
+     Auto online   : natural (Google cached) -> Piper downloaded -> device
+     Auto offline  : Piper downloaded -> device
+     Explicit piper/google/device choices are always honored first,
+     with the same fallbacks only when that voice is impossible.
+   Foreground (first sentence after Play) waits up to ~2.5s with a
+   Preparing indicator; background prefetch waits fully. Never stuck:
+   budget expiry falls back and says so via opts.onFallback. */
 async function synthesizeNeural(text, lang, opts) {
   opts = opts || {};
   const clean = sanitizeForSpeech(text, lang);
   if (!hasSpeakable(clean)) return { empty: true };
-  // v3.10.4 (user, 2026-12-20): device voice ONLY — no online
-  // servers of any kind. Indian device voices preferred.
-  {
-    const dv = deviceVoiceFor(lang);
-    if (dv) return { format: 'device', text: clean, voice: dv, duration: Math.max(1, clean.length / 15) };
-    throw new Error('no-device-voice');
+  const code = langCode(lang);
+  const choice = voiceChoiceFor(code);
+  const emo = emotionFor(text, opts.sentence);
+  const dev = () => { const d = deviceClip(clean, lang); if (d) d.emo = emo; return d; };
+  const budget = opts.background ? 0 : 2500;
+  if (choice === 'device') { const d = dev(); if (d) { d.engine = 'device'; return d; } throw new Error('no-device-voice'); }
+  const explicitPiper = choice.indexOf('piper:') === 0 ? choice.slice(6) : '';
+  const tryPiper = async () => {
+    const voice = await downloadedPiperFor(code, explicitPiper);
+    if (!voice) return null;
+    const p = piperSynth(voice, clean, (opts.rate || 1) * emo.rate, emo);
+    // v3.13.5: explicit Piper choice + model present = Piper reads,
+    // online or offline; wait for synth (Preparing shows), device
+    // only on a real synth failure, never on budget expiry.
+    const clip = (budget && !explicitPiper) ? await raceBudget(p, budget) : await p;
+    clip.engine = 'piper:' + voice.id; clip.emo = emo;
+    return clip;
+  };
+  const tryGoogle = async () => {
+    const p = synthesizeGoogle(clean, lang, opts);
+    const clip = budget ? await raceBudget(p, budget) : await p;
+    clip.engine = 'google'; clip.emo = emo;
+    return clip;
+  };
+  const order = explicitPiper ? ['piper', 'google', 'device']
+    : choice === 'google' ? ['google', 'piper', 'device']
+    : netOnline() ? ['google', 'piper', 'device']
+    : ['piper', 'device'];
+  for (const step of order) {
+    if (step === 'device') {
+      const d = dev();
+      if (d) { d.engine = 'device'; if (opts.onFallback) opts.onFallback(); return d; }
+      continue;
+    }
+    if (step === 'google' && !netOnline()) continue;
+    try {
+      const clip = step === 'piper' ? await tryPiper() : await tryGoogle();
+      if (clip) return clip;
+    } catch (e) { /* next in priority order */ }
   }
-  // v3.9.4: Fast English voice (Google, online) for devices too slow
-  // for on-device synthesis — same gap-free GT pipeline as Telugu.
-  if (langCode(lang) === 'en' && (settings.enVoice === 'google' || NEURAL.enGoogleSession)) {
-    return synthesizeGoogle(clean, lang, opts);
-  }
-  // Kokoro (English/Hindi)
-  const voice = neuralVoiceFor(lang);
-  const rate = opts.rate || 1;
-  // v3.9.0: chunks synthesize in PARALLEL (two workers), and the first
-  // chunk is short so first audio arrives sooner.
-  const chunks = kokoroChunks(clean);
-  const results = await Promise.all(chunks.map(chunk => synthesizeKokoro(chunk, voice, rate, opts.cancelled, !!opts.background)));
-  if (opts.cancelled && opts.cancelled()) throw new Error('cancelled');
-  const parts = results.map(r => r.samples);
-  let sampleRate = (results[0] && results[0].sampleRate) || KOKORO_SAMPLE_RATE;
-  let total = 0;
-  parts.forEach(a => { total += a.length; });
-  const merged = new Float32Array(total);
-  let off = 0;
-  parts.forEach(a => { merged.set(a, off); off += a.length; });
-  return { format: 'pcm', samples: merged, sampleRate, duration: total / sampleRate };
+  throw new Error('no-device-voice');
 }
 async function playClip(clip, lang, opts) {
   opts = opts || {};
@@ -2861,7 +3346,7 @@ async function playClip(clip, lang, opts) {
   if (clip.format === 'device') {
     for (const part of deviceChunks(clip.text)) {
       if (token !== NEURAL.playToken) return false;
-      const ok = await devicePlayPart(part, clip.voice, rate, token);
+      const ok = await devicePlayPart(part, clip.voice, rate * (clip.emo ? clip.emo.rate : 1), token, clip.emo ? clip.emo.pitch : 1);
       if (!ok) return false;
     }
     return true;
@@ -2885,7 +3370,7 @@ async function playClip(clip, lang, opts) {
       NARR_TIMING.prepareMs += performance.now() - tPrep;
       if (!ready) { allOk = false; break; }
       if (token !== NEURAL.playToken) return false;
-      const ok = await gtPlay(part.slot, part.text, rate, token);
+      const ok = await gtPlay(part.slot, part.text, rate * (clip.emo ? clip.emo.rate : 1), token, lang);
       gtRelease(part.slot);
       if (!ok) return false;
     }
@@ -2968,7 +3453,36 @@ function cancelPrefetch() {
   NEURAL.prefetchToken++;
   NEURAL.prefetch.clear();
 }
-async function prefetchFrom(startIdx) {
+/* v3.13.5: warm the RIGHT voice at app/book open and on online/offline
+   switch, so the first sentence is natural/Piper, not device fallback.
+   Online Auto/natural: prefetch first sentences (Google audio buffers).
+   Offline / explicit Piper: load downloaded Piper model + synth first
+   sentences into the prefetch map. Background only, never blocks UI. */
+let voiceWarmToken = 0;
+async function warmVoiceForBook() {
+  if (!state.meta || !state.sentences || !state.sentences.length) {
+    // app open, no book yet: load downloaded Piper model in background
+    try {
+      const v = await downloadedPiperFor('te', '');
+      if (v && voiceChoiceFor('te') !== 'device') piperEnsureLoaded(v).catch(() => {});
+    } catch (e) {}
+    return;
+  }
+  const my = ++voiceWarmToken;
+  const code = langCode(state.meta.language);
+  const choice = voiceChoiceFor(code);
+  if (choice === 'device') return;
+  try {
+    if (choice.indexOf('piper:') === 0 || !netOnline() || choice === 'auto') {
+      const v = await downloadedPiperFor(code, choice.indexOf('piper:') === 0 ? choice.slice(6) : '');
+      if (v && my === voiceWarmToken) piperEnsureLoaded(v).catch(() => {});
+    }
+  } catch (e) {}
+  if (my !== voiceWarmToken) return;
+  const start = state.playing ? state.sentenceIndex + 1 : state.sentenceIndex;
+  prefetchFrom(start, true).catch(() => {});
+}
+async function prefetchFrom(startIdx, warm) {
   const myToken = NEURAL.prefetchToken;
   const chapter = state.currentChapter;
   const lang = state.meta ? state.meta.language : 'en';
@@ -2981,7 +3495,7 @@ async function prefetchFrom(startIdx) {
   for (let k = 0; k < ahead; k++) {
     const idx = startIdx + k;
     if (idx >= state.sentences.length) break;
-    if (myToken !== NEURAL.prefetchToken || chapter !== state.currentChapter || !state.playing) return;
+    if (myToken !== NEURAL.prefetchToken || chapter !== state.currentChapter || (!state.playing && !warm)) return;
     const s = state.sentences[idx];
     if (!s || s.image) continue;
     if (langCode(lang) === 'te' || langCode(lang) === 'hi') {
@@ -2993,17 +3507,17 @@ async function prefetchFrom(startIdx) {
       const key = prefetchKey(chapter, idx);
       if (NEURAL.prefetch.has(key)) continue;
       const cancelled = () => myToken !== NEURAL.prefetchToken || chapter !== state.currentChapter;
-      const p = synthesizeNeural(s.text, lang, { rate, cancelled, keyIdx: idx, keyChapter: chapter, background: true });
+      const p = synthesizeNeural(s.text, lang, { rate, cancelled, keyIdx: idx, keyChapter: chapter, background: true, sentence: s });
       NEURAL.prefetch.set(key, p);
-      jobs.push(p.then(res => { if (!cancelled() && state.playing) NEURAL.prefetch.set(key, res); }).catch(() => { NEURAL.prefetch.delete(key); }));
+      jobs.push(p.then(res => { if (!cancelled() && (state.playing || warm)) NEURAL.prefetch.set(key, res); }).catch(() => { NEURAL.prefetch.delete(key); }));
       continue;
     }
     const key = prefetchKey(chapter, idx);
     if (NEURAL.prefetch.has(key)) continue;
     const cancelled = () => myToken !== NEURAL.prefetchToken || chapter !== state.currentChapter;
-    const p = synthesizeNeural(s.text, lang, { rate, cancelled, keyIdx: idx, keyChapter: chapter, background: true });
+    const p = synthesizeNeural(s.text, lang, { rate, cancelled, keyIdx: idx, keyChapter: chapter, background: true, sentence: s });
     NEURAL.prefetch.set(key, p);
-    jobs.push(p.then(res => { if (!cancelled() && state.playing) NEURAL.prefetch.set(key, res); }).catch(() => { NEURAL.prefetch.delete(key); }));
+    jobs.push(p.then(res => { if (!cancelled() && (state.playing || warm)) NEURAL.prefetch.set(key, res); }).catch(() => { NEURAL.prefetch.delete(key); }));
   }
   await Promise.all(jobs);
 }
@@ -3066,16 +3580,23 @@ function normaliseLang(raw) {
 /* ---------------- sentence splitting (Telugu danda + English + Hindi) ---------------- */
 function splitSentences(text) {
   if (!text) return [];
-  const clean = String(text).replace(/\s+/g, ' ').trim();
+  // v3.13.4: never split on decimal (3.5), abbreviation (Dr. / etc.) or
+  // initial (A. B.) dots — protect them, split, restore.
+  let clean = String(text).replace(/\s+/g, ' ').trim();
   if (!clean) return [];
+  const DOT = '\u0001';
+  clean = clean
+    .replace(/(\d)\.(\d)/g, '$1' + DOT + '$2')
+    .replace(/\b(Dr|Mr|Mrs|Ms|Prof|St|etc|vs|approx|fig|no)\./gi, '$1' + DOT)
+    .replace(/\b([A-Za-z])\.(?=\s*[A-Z])/g, '$1' + DOT);
   const re = /[^.!?।…]+(?:[.!?।…]+["'”’)\]]*)?/g;
   const out = [];
   let m;
   while ((m = re.exec(clean)) !== null) {
-    const s = m[0].trim();
+    const s = m[0].split(DOT).join('.').trim();
     if (s) out.push(s);
   }
-  return out.length ? out : [clean];
+  return out.length ? out : [clean.split(DOT).join('.')];
 }
 function isDialogue(s) { return /^["'“‘]/.test(s.trim()) || /["'“”]/.test(s.trim().slice(0, 3)); }
 function sentenceMood(s, chapterMood, prevLen) {
@@ -3086,39 +3607,251 @@ function isReveal(s, prevLen) {
   return prevLen > 120 && s.length < 40;
 }
 
-/* ---------------- text preparation before speaking (spec §5.5) ---------------- */
+/* ---------------- narration text normalization (v3.13.4) ----------------
+   Display text is never changed. Before ANY engine (Piper / Google /
+   device) the spoken text is normalized so the voice knows HOW to read:
+   "జాగ్రత్తగా రా. 11:17" -> "జాగ్రత్తగా రా. పదకొండు పదిహేడు",
+   "అధ్యాయం 2" -> "అధ్యాయం రెండు" (one phrase), 50% -> యాభై శాతం,
+   ₹500 -> ఐదు వందల రూపాయలు. Telugu / Hindi / English. */
 function prepForSpeech(text, lang) {
   let s = String(text || '');
   s = s.replace(/\[image\]/gi, ' ');
   s = s.replace(/\[\d+\]/g, ' ');
   s = s.replace(/\s+/g, ' ').trim();
-  if (langCode(lang) === 'en') {
-    s = s.replace(/\bDr\./g, 'Doctor').replace(/\bMr\./g, 'Mister').replace(/\bMrs\./g, 'Missus').replace(/\bSt\./g, 'Saint');
-  }
   return s;
 }
-const TE_DIGITS = ['సున్నా', 'ఒకటి', 'రెండు', 'మూడు', 'నాలుగు', 'ఐదు', 'ఆరు', 'ఏడు', 'ఎనిమిది', 'తొమ్మిది'];
-const TE_TENS = { 10: 'పది', 11: 'పదకొండు', 12: 'పన్నెండు', 13: 'పదమూడు', 14: 'పద్నాలుగు', 15: 'పదిహేను', 16: 'పదహారు', 17: 'పదిహేడు', 18: 'పద్దెనిమిది', 19: 'పందొమ్మిది', 20: 'ఇరవై', 30: 'ముప్పై', 40: 'నలభై', 50: 'యాభై', 60: 'అరవై' };
-function teNumber(n) {
-  if (n < 10) return TE_DIGITS[n];
-  if (TE_TENS[n]) return TE_TENS[n];
+const TE_ONES = ['సున్నా','ఒకటి','రెండు','మూడు','నాలుగు','ఐదు','ఆరు','ఏడు','ఎనిమిది','తొమ్మిది','పది','పదకొండు','పన్నెండు','పదమూడు','పద్నాలుగు','పదిహేను','పదహారు','పదిహేడు','పద్దెనిమిది','పందొమ్మిది'];
+const TE_TENSW = {20:'ఇరవై',30:'ముప్పై',40:'నలభై',50:'యాభై',60:'అరవై',70:'డెబ్బై',80:'ఎనభై',90:'తొంభై'};
+function teBelow100(n) {
+  if (n < 20) return TE_ONES[n];
   const t = Math.floor(n / 10) * 10, o = n % 10;
-  return (TE_TENS[t] || String(t)) + (o ? ' ' + TE_DIGITS[o] : '');
+  return TE_TENSW[t] + (o ? ' ' + TE_ONES[o] : '');
 }
-function teTime(h, m) {
-  let out = teNumber(h) + ' గంటల';
-  if (m) out += ' ' + teNumber(m) + ' నిమిషాలు';
-  return out;
+function teNumber(n) {
+  n = Math.floor(Math.abs(n));
+  if (n < 100) return teBelow100(n);
+  const parts = [];
+  const crore = Math.floor(n / 10000000); n %= 10000000;
+  const lakh = Math.floor(n / 100000); n %= 100000;
+  const thou = Math.floor(n / 1000); n %= 1000;
+  const hund = Math.floor(n / 100); const rest = n % 100;
+  if (crore) parts.push((crore === 1 ? 'ఒక' : teBelow100(crore)) + ' కోటి' + (crore > 1 ? 'లు' : ''));
+  if (lakh) parts.push((lakh === 1 ? 'ఒక' : teBelow100(lakh)) + ' లక్ష' + (lakh > 1 ? 'లు' : ''));
+  if (thou) parts.push(thou === 1 ? ((hund || rest) ? 'వెయ్యి' : 'వెయ్యి') : teBelow100(thou) + ((hund || rest) ? ' వేల' : ' వేలు'));
+  if (hund) parts.push(hund === 1 ? (rest ? 'నూట' : 'వంద') : teBelow100(hund) + (rest ? ' వందల' : ' వందలు'));
+  if (rest) parts.push(teBelow100(rest));
+  return parts.join(' ');
+}
+const HI_ONES = ['शून्य','एक','दो','तीन','चार','पाँच','छह','सात','आठ','नौ','दस','ग्यारह','बारह','तेरह','चौदह','पंद्रह','सोलह','सत्रह','अठारह','उन्नीस','बीस','इक्कीस','बाईस','तेईस','चौबीस','पच्चीस','छब्बीस','सत्ताईस','अट्ठाईस','उनतीस','तीस','इकतीस','बत्तीस','तैंतीस','चौंतीस','पैंतीस','छत्तीस','सैंतीस','अड़तीस','उनतालीस','चालीस','इकतालीस','बयालीस','तैंतालीस','चवालीस','पैंतालीस','छियालीस','सैंतालीस','अड़तालीस','उनचास','पचास','इक्यावन','बावन','तिरपन','चौवन','पचपन','छप्पन','सत्तावन','अट्ठावन','उनसठ','साठ','इकसठ','बासठ','तिरसठ','चौंसठ','पैंसठ','छियासठ','सड़सठ','अड़सठ','उनहत्तर','सत्तर','इकहत्तर','बहत्तर','तिहत्तर','चौहत्तर','पचहत्तर','छिहत्तर','सतहत्तर','अठहत्तर','उनासी','अस्सी','इक्यासी','बयासी','तिरासी','चौरासी','पचासी','छियासी','सत्तासी','अट्ठासी','नवासी','नब्बे','इक्यानवे','बानवे','तिरानवे','चौरानवे','पचानवे','छियानवे','सत्तानवे','अट्ठानवे','निन्यानवे'];
+function hiNumber(n) {
+  n = Math.floor(Math.abs(n));
+  if (n < 100) return HI_ONES[n];
+  const parts = [];
+  const crore = Math.floor(n / 10000000); n %= 10000000;
+  const lakh = Math.floor(n / 100000); n %= 100000;
+  const thou = Math.floor(n / 1000); n %= 1000;
+  const hund = Math.floor(n / 100); const rest = n % 100;
+  if (crore) parts.push(hiNumber(crore) + ' करोड़');
+  if (lakh) parts.push(HI_ONES[lakh] + ' लाख');
+  if (thou) parts.push(HI_ONES[thou] + ' हज़ार');
+  if (hund) parts.push(HI_ONES[hund] + ' सौ');
+  if (rest) parts.push(HI_ONES[rest]);
+  return parts.join(' ');
+}
+const EN_ONES = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const EN_TENSW = {20:'twenty',30:'thirty',40:'forty',50:'fifty',60:'sixty',70:'seventy',80:'eighty',90:'ninety'};
+function enBelow1000(n) {
+  const parts = [];
+  const hund = Math.floor(n / 100), rest = n % 100;
+  if (hund) parts.push(EN_ONES[hund] + ' hundred');
+  if (rest) {
+    if (rest < 20) parts.push(EN_ONES[rest]);
+    else { const t = Math.floor(rest / 10) * 10, o = rest % 10; parts.push(EN_TENSW[t] + (o ? '-' + EN_ONES[o] : '')); }
+  }
+  return parts.join(' ');
+}
+function enNumber(n) {
+  n = Math.floor(Math.abs(n));
+  if (n < 1000) return enBelow1000(n) || 'zero';
+  const parts = [];
+  const scales = [[1000000000,'billion'],[1000000,'million'],[1000,'thousand']];
+  for (const [v, name] of scales) {
+    const q = Math.floor(n / v);
+    if (q) { parts.push(enBelow1000(q) + ' ' + name); n %= v; }
+  }
+  if (n) parts.push(enBelow1000(n));
+  return parts.join(' ');
+}
+function numWords(n, code) { return code === 'te' ? teNumber(n) : code === 'hi' ? hiNumber(n) : enNumber(n); }
+function digitWords(str, code) {
+  return String(str).split('').map(d => /\d/.test(d) ? numWords(parseInt(d, 10), code) : d).join(' ');
+}
+const ORDINAL = {
+  te: ['','మొదటి','రెండవ','మూడవ','నాల్గవ','ఐదవ','ఆరవ','ఏడవ','ఎనిమిదవ','తొమ్మిదవ','పదవ'],
+  hi: ['','पहला','दूसरा','तीसरा','चौथा','पाँचवाँ','छठा','सातवाँ','आठवाँ','नौवाँ','दसवाँ'],
+  en: ['','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth']
+};
+function ordinalWords(n, code) {
+  if (ORDINAL[code] && ORDINAL[code][n]) return ORDINAL[code][n];
+  if (code === 'te') return teNumber(n) + 'వ';
+  if (code === 'hi') return hiNumber(n) + 'वाँ';
+  const w = enNumber(n);
+  return w.replace(/(one|two|three|five|eight|nine|twelve)$/, m => ({one:'first',two:'second',three:'third',five:'fifth',eight:'eighth',nine:'ninth',twelve:'twelfth'})[m])
+          .replace(/y$/, 'ieth') + (/y$/.test(w) || /(one|two|three|five|eight|nine|twelve)$/.test(w) ? '' : 'th');
+}
+function timeWords(h, m, code, ampm) {
+  h = parseInt(h, 10); m = parseInt(m, 10);
+  let suffix = '';
+  if (ampm) {
+    const pm = /p/i.test(ampm);
+    if (code === 'te') suffix = pm ? ' సాయంత్రం' : ' ఉదయం';
+    else if (code === 'hi') suffix = pm ? ' शाम' : ' सुबह';
+    else suffix = pm ? ' PM' : ' AM';
+  }
+  if (code === 'te') return teNumber(h) + (m ? ' ' + teNumber(m) : ' గంటలు') + suffix;
+  if (code === 'hi') return hiNumber(h) + (m ? ' ' + hiNumber(m) : ' बजे') + suffix;
+  return enNumber(h) + (m ? (m < 10 ? ' oh ' + enNumber(m) : ' ' + enNumber(m)) : " o'clock") + suffix;
+}
+const MONTHS = {
+  en: ['January','February','March','April','May','June','July','August','September','October','November','December'],
+  te: ['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'],
+  hi: ['जनवरी','फरवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर']
+};
+function yearWords(y, code) {
+  y = parseInt(y, 10);
+  if (code === 'en' && y >= 1100 && y <= 2099) {
+    const hi = Math.floor(y / 100), lo = y % 100;
+    if (lo === 0) return enNumber(hi) + ' hundred';
+    if (lo < 10) return enNumber(hi) + ' oh ' + enNumber(lo);
+    return enNumber(hi) + ' ' + enNumber(lo);
+  }
+  return numWords(y, code);
+}
+function dateWords(d, mo, y, code) {
+  const mon = MONTHS[code][mo - 1] || '';
+  if (code === 'en') return mon + ' ' + ordinalWords(d, 'en') + ', ' + yearWords(y, 'en');
+  return numWords(d, code) + ' ' + mon + ' ' + yearWords(y, code);
+}
+function normalizeForSpeech(text, lang) {
+  const code = langCode(lang) || 'en';
+  let s = ' ' + String(text || '') + ' ';
+  s = s.replace(/\[image\]/gi, ' ').replace(/\[\d+\]/g, ' ');
+  // URLs / emails / footnote markers: skipped gracefully, never spelled out
+  s = s.replace(/https?:\/\/\S+|www\.\S+/gi, ' ');
+  s = s.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, ' ');
+  s = s.replace(/[\u00b9\u00b2\u00b3\u2070-\u2079\u2020\u2021]/g, ' ');
+  // native digits (Telugu ౦-౯ / Devanagari ०-९) -> ASCII for all rules below
+  s = s.replace(/[\u0c66-\u0c6f]/g, d => String(d.charCodeAt(0) - 0x0c66));
+  s = s.replace(/[\u0966-\u096f]/g, d => String(d.charCodeAt(0) - 0x0966));
+  s = s.replace(/([A-Za-z\u0c00-\u0c7f\u0900-\u097f])-([A-Za-z\u0c00-\u0c7f\u0900-\u097f])/g, '$1 $2');
+  // abbreviations first (their dots must not end sentences or numbers)
+  const ABBR = code === 'te'
+    ? [[/\bDr\./g,'డాక్టర్'],[/\bMr\./g,'మిస్టర్'],[/\bMrs\./g,'మిసెస్'],[/\bMs\./g,'మిస్'],[/\bProf\./g,'ప్రొఫెసర్'],[/\betc\./gi,'మొదలైనవి'],[/\be\.g\./gi,'ఉదాహరణకు'],[/\bi\.e\./gi,'అంటే'],[/\bvs\./gi,'వర్సెస్']]
+    : code === 'hi'
+    ? [[/\bDr\./g,'डॉक्टर'],[/\bMr\./g,'मिस्टर'],[/\bMrs\./g,'मिसेज़'],[/\bMs\./g,'मिस'],[/\bProf\./g,'प्रोफेसर'],[/\betc\./gi,'आदि'],[/\be\.g\./gi,'उदाहरण के लिए'],[/\bi\.e\./gi,'अर्थात'],[/\bvs\./gi,'बनाम']]
+    : [[/\bDr\./g,'Doctor'],[/\bMr\./g,'Mister'],[/\bMrs\./g,'Missus'],[/\bMs\./g,'Miss'],[/\bProf\./g,'Professor'],[/\bSt\./g,'Saint'],[/\betc\./gi,'etcetera'],[/\be\.g\./gi,'for example'],[/\bi\.e\./gi,'that is'],[/\bvs\./gi,'versus']];
+  for (const [re, w] of ABBR) s = s.replace(re, w);
+  // dates: 2026-12-26 / 26/12/2026 / 26-12-2026 / 26 Dec 2026 / December 26, 2026
+  const MONRE = 'jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?';
+  const monIdx = name => ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(name.slice(0, 3).toLowerCase()) + 1;
+  s = s.replace(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/g, (m, y, mo, d) => dateWords(+d, +mo, +y, code));
+  s = s.replace(/\b(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})\b/g, (m, d, mo, y) => (+mo <= 12 && +d <= 31) ? dateWords(+d, +mo, +y, code) : m);
+  s = s.replace(new RegExp('\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(' + MONRE + ')\\.?\\s+(\\d{4})\\b', 'gi'),
+    (m, d, mon, y) => dateWords(+d, monIdx(mon), +y, code));
+  s = s.replace(new RegExp('\\b(' + MONRE + ')\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})\\b', 'gi'),
+    (m, mon, d, y) => dateWords(+d, monIdx(mon), +y, code));
+  // times HH:MM(:SS) with optional AM/PM — read once, as a time
+  s = s.replace(/\b(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AaPp])\.?[Mm]\.?/g,
+    (m, h, mn) => timeWords(h, mn, code, m.match(/[AaPp]/)[0]));
+  s = s.replace(/\b([01]?\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?\b/g,
+    (m, h, mn) => timeWords(h, mn, code, ''));
+  // Roman numerals in heading context: Chapter II / అధ్యాయం IV / Part III
+  const ROMAN = {I:1,II:2,III:3,IV:4,V:5,VI:6,VII:7,VIII:8,IX:9,X:10,XI:11,XII:12,XIII:13,XIV:14,XV:15,XVI:16,XVII:17,XVIII:18,XIX:19,XX:20};
+  s = s.replace(/(అధ్యాయం|अध्याय|chapter|part|section|book|volume)\s+(X{0,2}(?:IX|IV|V?I{0,3}))\b/gi,
+    (m, w, r) => ROMAN[r.toUpperCase()] ? w + ' ' + numWords(ROMAN[r.toUpperCase()], code) : m);
+  // measurements: 5 km / 10 kg / 3 ft / 100 m / 2 cm / 5 l
+  const UNITS = code === 'te' ? {km:'కిలోమీటర్లు',m:'మీటర్లు',cm:'సెంటీమీటర్లు',mm:'మిల్లీమీటర్లు',kg:'కిలోలు',g:'గ్రాములు',l:'లీటర్లు',ml:'మిల్లీలీటర్లు',ft:'అడుగులు',in:'అంగుళాలు'}
+    : code === 'hi' ? {km:'किलोमीटर',m:'मीटर',cm:'सेंटीमीटर',mm:'मिलीमीटर',kg:'किलो',g:'ग्राम',l:'लीटर',ml:'मिलीलीटर',ft:'फीट',in:'इंच'}
+    : {km:'kilometers',m:'meters',cm:'centimeters',mm:'millimeters',kg:'kilograms',g:'grams',l:'liters',ml:'milliliters',ft:'feet',in:'inches'};
+  s = s.replace(/\b(\d+(?:\.\d+)?)\s*(km|cm|mm|kg|ml|ft|in|m|g|l)\b/gi,
+    (m, n, u) => decimalWords(n, code) + ' ' + UNITS[u.toLowerCase()]);
+  // currency
+  const CUR = code === 'te' ? { '₹':'రూపాయలు', '$':'డాలర్లు', '€':'యూరోలు', '£':'పౌండ్లు' }
+    : code === 'hi' ? { '₹':'रुपये', '$':'डॉलर', '€':'यूरो', '£':'पाउंड' }
+    : { '₹':'rupees', '$':'dollars', '€':'euros', '£':'pounds' };
+  s = s.replace(/([₹$€£])\s?(\d[\d,]*)(?:\.(\d{1,2}))?/g, (m, sym, amt, paise) => {
+    let amtW = numWords(parseInt(amt.replace(/,/g, ''), 10), code);
+    if (code === 'te') amtW = amtW.replace(/వందలు$/, 'వందల').replace(/వేలు$/, 'వేల').replace(/లక్షలు$/, 'లక్షల');
+    let out = amtW + ' ' + CUR[sym];
+    if (paise && parseInt(paise, 10)) out += ' ' + numWords(parseInt(paise, 10), code) + (code === 'te' ? ' పైసలు' : code === 'hi' ? ' पैसे' : ' cents');
+    return out;
+  });
+  s = s.replace(/\b(\d[\d,]*)\s*(?:rupees?|rs\.?)\b/gi, (m, amt) => numWords(parseInt(amt.replace(/,/g, ''), 10), code) + ' ' + CUR['₹']);
+  // percent
+  s = s.replace(/(\d+(?:\.\d+)?)\s*%/g, (m, n) => decimalWords(n, code) + (code === 'te' ? ' శాతం' : code === 'hi' ? ' प्रतिशत' : ' percent'));
+  // fractions
+  s = s.replace(/\b(\d+)\s*\/\s*(\d+)\b/g, (m, a, b) => {
+    if (code === 'te' && a === '1' && b === '2') return 'సగం';
+    if (code === 'te' && a === '1' && b === '4') return 'పావు';
+    if (code === 'hi' && a === '1' && b === '2') return 'आधा';
+    if (code === 'en' && a === '1' && b === '2') return 'one half';
+    if (code === 'en' && a === '1' && b === '4') return 'one quarter';
+    return numWords(+a, code) + (code === 'te' ? ' బై ' : code === 'hi' ? ' बटा ' : ' by ') + numWords(+b, code);
+  });
+  // ranges 10-20 / 10–20 (not dates, handled above)
+  s = s.replace(/\b(\d+)\s*[–—-]\s*(\d+)\b/g, (m, a, b) =>
+    numWords(+a, code) + (code === 'te' ? ' నుండి ' : code === 'hi' ? ' से ' : ' to ') + numWords(+b, code));
+  // ordinals: 2nd / 2వ / 2वाँ
+  s = s.replace(/\b(\d+)(?:st|nd|rd|th)\b/gi, (m, n) => ordinalWords(+n, code));
+  s = s.replace(/(\d+)(వది|వదో|వ)(?=[\s.,!?।]|$)/g, (m, n) => ordinalWords(+n, 'te'));
+  s = s.replace(/(\d+)(वाँ|वां|वीं)(?=[\s.,!?।]|$)/g, (m, n) => ordinalWords(+n, 'hi'));
+  // decimals
+  s = s.replace(/\b\d+\.\d+\b/g, m => decimalWords(m, code));
+  // phone-like / long digit sequences: digit by digit
+  s = s.replace(/\+?\d[\d\s-]{8,}\d/g, m => {
+    const digits = m.replace(/\D/g, '');
+    return digits.length >= 10 ? digitWords(digits, code) : m;
+  });
+  s = s.replace(/\b\d{7,}\b/g, m => digitWords(m, code));
+  // grouped numbers 1,000 / 1,00,000 and plain cardinals (chapter 2 -> రెండు)
+  s = s.replace(/\b\d{1,3}(?:,\d{2,3})+\b/g, m => numWords(parseInt(m.replace(/,/g, ''), 10), code));
+  s = s.replace(/\b\d+\b/g, m => numWords(parseInt(m, 10), code));
+  // English loanwords inside Telugu: transliterate so Piper pronounces them
+  if (code === 'te') {
+    const LOAN = {phone:'ఫోన్',mobile:'మొబైల్',bus:'బస్సు',train:'ట్రైన్',computer:'కంప్యూటర్',internet:'ఇంటర్నెట్',message:'మెసేజ్',number:'నంబర్',school:'స్కూల్',college:'కాలేజీ',office:'ఆఫీసు',hospital:'హాస్పిటల్',doctor:'డాక్టర్',police:'పోలీస్',station:'స్టేషన్',ticket:'టికెట్',hotel:'హోటల్',market:'మార్కెట్',bank:'బ్యాంకు',car:'కారు',bike:'బైకు',photo:'ఫోటో',video:'వీడియో',news:'న్యూస్',time:'టైమ్',party:'పార్టీ',friend:'ఫ్రెండ్'};
+    s = s.replace(/\b[A-Za-z]+\b/g, w => LOAN[w.toLowerCase()] || w);
+  }
+  // ALL-CAPS words read as words, not spelled; initials lose their dots
+  s = s.replace(/\b[A-Z]{4,}\b/g, w => w.charAt(0) + w.slice(1).toLowerCase());
+  s = s.replace(/\b([A-Za-z])\.(?=\s)/g, '$1');
+  // hyphenated words read as one phrase; punctuation clusters collapse
+  s = s.replace(/([!?])[!?]+/g, '$1').replace(/\.{2,}/g, ', ');
+  // symbols -> pauses / words; quotes and brackets never spoken
+  s = s.replace(/&/g, code === 'te' ? ' మరియు ' : code === 'hi' ? ' और ' : ' and ');
+  s = s.replace(/@/g, code === 'en' ? ' at ' : ' ');
+  s = s.replace(/[#*_~^=<>|\\]/g, ' ');
+  s = s.replace(/["'“”‘’«»]/g, ' ');
+  s = s.replace(/[()\[\]{}]/g, ', ');
+  s = s.replace(/\.\.\.+|…/g, ', ');
+  s = s.replace(/\s[—–-]\s/g, ', ');
+  s = s.replace(/[:;]/g, ', ');
+  s = s.replace(/\//g, ' ');
+  s = s.replace(/\s+,/g, ',').replace(/,(\s*,)+/g, ',').replace(/\s+/g, ' ').trim();
+  s = s.replace(/^,\s*/, '').replace(/,\s*([.!?।])$/, '$1');
+  return s;
+}
+function decimalWords(n, code) {
+  const [a, b] = String(n).split('.');
+  const point = code === 'te' ? 'దశాంశం' : code === 'hi' ? 'दशमलव' : 'point';
+  return numWords(parseInt(a, 10), code) + (b ? ' ' + point + ' ' + digitWords(b, code) : '');
 }
 function sanitizeForSpeech(text, lang) {
-  let s = String(text || '');
-  if (langCode(lang) === 'te') {
-    s = s.replace(/\b(\d{1,2}):(\d{2})\b/g, (m, h, mn) => teTime(parseInt(h, 10), parseInt(mn, 10)));
-    s = s.replace(/\b\d+\b/g, m => { const n = parseInt(m, 10); return n <= 99 ? teNumber(n) : m; });
-  }
-  s = s.replace(/["'“”‘’]/g, ' ').replace(/\s+/g, ' ').trim();
-  return s;
+  const out = normalizeForSpeech(text, lang);
+  // self-check: normalization must never silence speakable text
+  if (!hasSpeakable(out) && hasSpeakable(text)) return prepForSpeech(text, lang);
+  return out;
 }
+
 function hasSpeakable(text) {
   return /[\u0c00-\u0c7f\u0900-\u097fA-Za-z]/.test(String(text || ''));
 }
@@ -3181,9 +3914,10 @@ function parasToSentences(paras, chapterMood) {
   let prevLen = 0;
   paras.forEach((p, pi) => {
     if (p.kind === 'img') { out.push({ text: '', paraIdx: pi, mood: chapterMood, image: true }); return; }
-    splitSentences(p.text).forEach(s => {
+    const isHeading = /^h[1-4]$/.test(p.kind) || p.text.length <= 60 && /(అధ్యాయం|अध्याय|chapter|part|section)\s*\d+/i.test(p.text);
+    (isHeading ? [p.text] : splitSentences(p.text)).forEach(s => {
       const mood = sentenceMood(s, chapterMood, prevLen);
-      out.push({ text: prepForSpeech(s, state.meta ? state.meta.language : 'en'), paraIdx: pi, mood, reveal: isReveal(s, prevLen) });
+      out.push({ text: prepForSpeech(s, state.meta ? state.meta.language : 'en'), paraIdx: pi, mood, reveal: isReveal(s, prevLen), heading: isHeading });
       prevLen = s.length;
     });
   });
@@ -3653,12 +4387,30 @@ let netResumeArmed = false;
 let offlineStoppedNarration = false;
 function netOnline() { return navigator.onLine !== false; }
 function armNetResume() { netResumeArmed = true; }
+function updateNetUI() {
+  const on = netOnline();
+  const pill = document.getElementById('netPill');
+  if (pill) { pill.textContent = on ? '● Online' : '● Offline'; pill.className = 'net-pill ' + (on ? 'on' : 'off'); }
+  const diag = document.getElementById('offlineDiag');
+  if (diag && diag.dataset.ready) refreshOfflineDiag();
+}
 window.addEventListener('online', () => {
+  updateNetUI();
+  cancelPrefetch(); // next sentence re-routes to natural online voice (Auto)
+  toast('Online — natural voice');
+  warmVoiceForBook(); // buffer natural audio for upcoming sentences now
   if (!netResumeArmed || !state.meta) return;
   netResumeArmed = false;
-  toast('Back online — loading voice…');
   prepareVoiceForBook();
   if (offlineStoppedNarration) { offlineStoppedNarration = false; playNarration(); }
+});
+window.addEventListener('offline', () => {
+  updateNetUI();
+  cancelPrefetch(); // next sentence re-routes to downloaded Piper first
+  downloadedPiperFor(state.meta ? langCode(state.meta.language) : 'te', '')
+    .then(v => toast(v ? 'Offline — downloaded voice (' + v.name + ')' : 'Offline — phone voice'))
+    .catch(() => toast('Offline — phone voice'));
+  warmVoiceForBook(); // load Piper + synth upcoming sentences offline
 });
 function langDisplayName(code) {
   return code === 'te' ? 'Telugu' : code === 'hi' ? 'Hindi' : 'English';
@@ -3671,12 +4423,12 @@ async function prepareVoiceForBook() {
   VOICE_PREP.running = true;
   // v3.10.4: device voice only — ready instantly when the phone has
   // a voice for this language; honest guidance when it does not.
+  warmVoiceForBook(); // v3.13.5: right voice warm at book open (online natural / offline Piper)
   if (deviceVoiceFor(lang)) {
     saveLangDlState(Object.assign({}, langDlState(), { [lang]: 'downloaded' }));
     VOICE_PREP.warmedChapters = new Set();
     for (let ci = 0; ci < state.chapters.length; ci++) VOICE_PREP.warmedChapters.add(ci);
     renderLangList(); updateCacheInfo();
-    toast('Voice ready');
     VOICE_PREP.running = false;
     return;
   }
@@ -4450,7 +5202,10 @@ function applyPageLayout() {
   const wrapW = wrap.clientWidth, wrapH = wrap.clientHeight;
   if (wrapW < 100 || wrapH < 100) return; // hidden (home screen) — CSS defaults stand until the reader shows
   const gap = 24; // spine gap between the two pages
-  const availH = wrapH - 24;
+  /* v3.10.24 (user, 2026-12-24): immersive text sits LOW, over the
+     blurred/faded part of the cover — top ~30% stays clear cover. */
+  const immersive = document.querySelector('#reader.immersive') && perView() === 1;
+  const availH = immersive ? Math.round(wrapH * 0.68) : wrapH - 24;
   const availW = two ? (wrapW - 24 - gap) / 2 : wrapW - 24;
   // v3.8.4 (user screenshot, 2026-12-20): a strict 1:1.5 page floats
   // small on tall phones — most of the screen was empty desk. The page
@@ -4464,7 +5219,7 @@ function applyPageLayout() {
   let h = Math.min(availH, w * 1.6);
   if (h / w < 1.35) w = h / 1.35;
   w = Math.max(120, w); h = Math.max(180, h);
-  const top = Math.max(0, (wrapH - h) / 2);
+  const top = immersive ? Math.round(wrapH * 0.30) : Math.max(0, (wrapH - h) / 2);
   const left0 = two ? (wrapW - (2 * w + gap)) / 2 : (wrapW - w) / 2;
   const cur = $('#pageCurrent'), nxt = $('#pageNext');
   if (cur) {
@@ -4551,7 +5306,7 @@ function paginate() {
   // skip it when page size, type settings and chapter are unchanged.
   try {
     const fw0 = $('#flipWrap');
-    const key = [fw0 ? fw0.clientWidth : 0, fw0 ? fw0.clientHeight : 0, settings.fontSize, settings.lineSpacing, settings.font, settings.align, state.currentChapter, perView(), state.pageNodes ? state.pageNodes.length : 0].join('|');
+    const key = [fw0 ? fw0.clientWidth : 0, fw0 ? fw0.clientHeight : 0, settings.fontSize, settings.lineSpacing, settings.font, settings.align, state.currentChapter, perView(), state.pageNodes ? state.pageNodes.length : 0, document.querySelector('#reader.immersive') ? 'imm' : ''].join('|');
     if (key === LAST_PAGINATE_KEY && state.pages && state.pages.length) return;
     LAST_PAGINATE_KEY = key;
   } catch (e) {}
@@ -4811,7 +5566,19 @@ function updatePageFooter() {
   // and the bottom page slider.
   const chPages = (state.pages && state.pages.length) || 1;
   const left = Math.max(0, chPages - state.currentPage - perView());
-  const pl = $('#pagesLeft'); if (pl) pl.textContent = left + (left === 1 ? ' page left in chapter' : ' pages left in chapter');
+  const pl = $('#pagesLeft');
+  if (pl) {
+    /* v3.11.0 (Kindle): tap footer cycles pages-left / time-left. */
+    if (state.footerMode === 'time') {
+      let chars = 0;
+      for (let i = state.sentenceIndex || 0; i < state.sentences.length; i++) chars += (state.sentences[i].text || '').length;
+      const mins = Math.max(1, Math.round(chars / (15 * 60 * (state.speed || 1))));
+      pl.textContent = '~' + mins + ' min left in chapter';
+    } else {
+      pl.textContent = left + (left === 1 ? ' page left in chapter' : ' pages left in chapter');
+    }
+    if (!pl.dataset.wired) { pl.dataset.wired = '1'; pl.title = 'Tap: pages / time left'; pl.onclick = () => { state.footerMode = state.footerMode === 'time' ? 'pages' : 'time'; updatePageFooter(); }; }
+  }
   const pct = total > 0 ? Math.round((cur / total) * 100) : 0;
   const pp = $('#pagePct'); if (pp) pp.textContent = pct + '%';
   const sl = $('#pageSlider');
@@ -5058,11 +5825,16 @@ function pauseAfterSentence() {
   // Pauses are app-side timers, so they work offline and with any
   // voice (device or Google).
   const s = state.sentences[state.sentenceIndex];
-  const rule = currentMoodRule();
-  let ms = rule.pause;
-  if (s && s.reveal) ms = Math.max(ms, rule.reveal);
-  if (s && /\.\.\.|…/.test(s.text)) ms += 400;
-  return ms;
+  // v3.13.6 audiobook standard: breath pause only at sentence end
+  // (~300ms), longer after a chapter heading (~700ms), dialogue flows
+  // quicker (~220ms), ellipsis/reveal a touch longer (~500ms). No
+  // word-to-word gaps — those are compressed inside the synth audio.
+  if (settings.emotion !== false && s) { const ep = emotionFor(s.text, s).pause; if (ep != null) return ep; }
+  if (s && s.heading) return 550;
+  if (s && /\.\.\.|…/.test(s.text)) return 380;
+  if (s && s.reveal) return 380;
+  if (s && s.mood === 'dialogue') return 220;
+  return 300;
 }
 function narrAlive(myNarr) { return state.playing && myNarr === NEURAL.narrationToken; }
 /* v3.8.2: narration timing the user can see — how much of a chapter
@@ -5131,6 +5903,15 @@ async function speakCurrent() {
     if (!(DL.active && DL.label.indexOf('Downloading') === 0)) setDlProgress('Preparing Hindi voice…', 0, 100);
   }
   const rate = effectiveRate();
+  // v3.13.5: first sentence after Play — brief Preparing state while
+  // natural/Piper finishes (budget ~2.5s in synthesizeNeural), instead
+  // of instant device voice. Prefetched clip = no indicator.
+  const isFirst = !!NEURAL.firstSentencePending;
+  NEURAL.firstSentencePending = false;
+  if (isFirst && !NEURAL.prefetch.get(key) && voiceChoiceFor(langCode(lang)) !== 'device') {
+    setNeuralStatus('Preparing voice…', langCode(lang));
+    if (!(DL.active && DL.label.indexOf('Downloading') === 0)) setDlProgress('Preparing voice…', 0, 100);
+  }
   if (NARR_TIMING.chapter !== state.currentChapter || (state.sentenceIndex === 0 && NARR_TIMING.sentences > 0)) narrTimingReset(state.currentChapter);
   let res = null;
   try {
@@ -5145,7 +5926,7 @@ async function speakCurrent() {
       // silence per sentence, and a second Play press just paused the
       // first attempt. Now it fails after 45 s like the prefetched path,
       // so the narration skips the sentence instead of freezing.
-      res = await withTimeout(synthesizeNeural(s.text, lang, { rate, cancelled: () => !narrAlive(myNarr) }), synthTimeoutFor(s.text), 'direct sentence');
+      res = await withTimeout(synthesizeNeural(s.text, lang, { rate, sentence: s, first: isFirst, cancelled: () => !narrAlive(myNarr), onFallback: () => { if (isFirst) setNeuralStatus('Phone voice for this line — natural voice preparing…', langCode(lang)); } }), synthTimeoutFor(s.text), 'direct sentence');
     }
   } catch (err) {
     if (!narrAlive(myNarr)) return;
@@ -5175,7 +5956,7 @@ async function speakCurrent() {
       // Retry the SAME sentence; if the device is simply slow, wait
       // honestly and resume on the same sentence — never skip it
       // silently (live test: highlight crept past unspoken sentences).
-      if (e && e.message === 'no-device-voice') {
+      if (err && err.message === 'no-device-voice') {
         pauseNarration();
         toast('No ' + langDisplayName(lang) + ' voice on this phone yet. Phone Settings → Accessibility → Text-to-speech → install the ' + langDisplayName(lang) + ' voice once, then press play.');
         return;
@@ -5197,7 +5978,7 @@ async function speakCurrent() {
       const retrySentence = state.sentenceIndex, retryChapter = state.currentChapter;
       NEURAL.slowRetryTimer = setTimeout(function again() {
         if (!state.playing || state.sentenceIndex !== retrySentence || state.currentChapter !== retryChapter) return;
-        synthesizeNeural(s.text, lang, { rate, cancelled: () => !state.playing })
+        synthesizeNeural(s.text, lang, { rate, sentence: s, cancelled: () => !state.playing })
           .then(() => { if (state.playing && state.sentenceIndex === retrySentence) { setNeuralStatus(''); speakCurrent(); } })
           .catch(() => { NEURAL.slowRetryTimer = setTimeout(again, 8000); });
       }, 8000);
@@ -5362,7 +6143,7 @@ async function ensureEnglishBuffer(myNarr) {
     const idx = state.sentenceIndex + k;
     const s = state.sentences[idx];
     if (!s || s.image) { ready++; continue; }
-    const clean = stripEmojiForSpeech(s.text || '');
+    const clean = sanitizeForSpeech(s.text || '', 'en');
     if (!hasSpeakable(clean)) { ready++; continue; }
     jobs.push((async () => {
       const rate = rateFor(s);
@@ -5383,13 +6164,78 @@ async function ensureEnglishBuffer(myNarr) {
     if (narrAlive(myNarr)) { setNeuralStatus(''); hideDlBar(); }
   }
 }
+/* v3.11.0 ELITE: Wake Lock (screen stays on while listening — TTS dies
+   on lock), Media Session (lock-screen/headset controls + cover art),
+   reading-ruler class. Reference: Audible/Kindle behaviour. */
+let wakeLock = null;
+async function acquireWakeLock() {
+  try { if ('wakeLock' in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); } } catch (e) {}
+}
+function releaseWakeLock() { try { if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch (e) {} }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && state.playing) acquireWakeLock(); });
+function updateMediaSession() {
+  try {
+    if (!('mediaSession' in navigator) || !state.meta) return;
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: state.meta.title || 'Book',
+      artist: state.meta.author || '',
+      album: 'Chapter ' + (state.currentChapter + 1) + ' of ' + state.chapters.length,
+      artwork: state.meta.coverUrl ? [{ src: state.meta.coverUrl, sizes: '512x512' }] : []
+    });
+    navigator.mediaSession.playbackState = state.playing ? 'playing' : 'paused';
+    navigator.mediaSession.setActionHandler('play', () => { if (!state.playing) playNarration(); });
+    navigator.mediaSession.setActionHandler('pause', () => { if (state.playing) pauseNarration(); });
+    navigator.mediaSession.setActionHandler('previoustrack', () => { const b = $('#btnPrev'); if (b) b.click(); });
+    navigator.mediaSession.setActionHandler('nexttrack', () => { const b = $('#btnNext'); if (b) b.click(); });
+  } catch (e) {}
+}
+function listeningUi(on) {
+  document.body.classList.toggle('listening', !!on);
+  if (on) { acquireWakeLock(); } else { releaseWakeLock(); }
+  updateMediaSession();
+  /* v3.12.0 (Apple Reading Goals): listening minutes + streak, local only. */
+  clearInterval(state._statsTick);
+  if (on) state._statsTick = setInterval(() => {
+    try {
+      const key = 'epubreader.stats';
+      const stats = JSON.parse(localStorage.getItem(key) || '{}');
+      const day = new Date().toISOString().slice(0, 10);
+      stats[day] = (stats[day] || 0) + 10;
+      localStorage.setItem(key, JSON.stringify(stats));
+    } catch (e) {}
+  }, 10000);
+}
+function renderStats() {
+  const strip = $('#statsStrip');
+  if (!strip) return;
+  let stats = {};
+  try { stats = JSON.parse(localStorage.getItem('epubreader.stats') || '{}'); } catch (e) {}
+  const day = new Date().toISOString().slice(0, 10);
+  const todayMin = Math.round((stats[day] || 0) / 60);
+  let streak = 0;
+  const d = new Date();
+  for (;;) {
+    const k = d.toISOString().slice(0, 10);
+    if ((stats[k] || 0) >= 60) { streak++; d.setDate(d.getDate() - 1); }
+    else if (k === day) { d.setDate(d.getDate() - 1); }
+    else break;
+  }
+  if (!todayMin && !streak) { strip.classList.add('hidden'); return; }
+  strip.classList.remove('hidden');
+  strip.innerHTML = '<div class="stat"><b>' + todayMin + ' min</b><span>Listened today</span></div>' +
+    '<div class="stat"><b>' + streak + (streak === 1 ? ' day' : ' days') + '</b><span>Streak</span></div>';
+}
 function playNarration() {
+  NEURAL.miniPaused = false;
+  setTimeout(updateMiniPlayer, 0);
   if (!state.meta || !state.sentences.length) return;
   if (state.playing) { pauseNarration(); return; }
   NEURAL.narrationToken++;
+  NEURAL.firstSentencePending = true;
   NEURAL.consecFail = 0;
   NEURAL.slowRetries = 0;
   state.playing = true;
+  listeningUi(true);
   state.followNarration = true; // resuming re-attaches the view to the narration
   $('#btnPlay').textContent = '⏸';
   $('#btnPlayBelow').textContent = '⏸ Pause';
@@ -5400,6 +6246,9 @@ function playNarration() {
 }
 function pauseNarration() {
   state.playing = false;
+  listeningUi(false);
+  if (state.meta) NEURAL.miniPaused = true;
+  setTimeout(updateMiniPlayer, 0);
   if (NEURAL.slowRetryTimer) { clearTimeout(NEURAL.slowRetryTimer); NEURAL.slowRetryTimer = null; }
   NEURAL.slowRetries = 0;
   state.followNarration = true;
@@ -5422,6 +6271,9 @@ function pauseNarration() {
 }
 function stopNarration(resetBtn) {
   state.playing = false;
+  listeningUi(false);
+  NEURAL.miniPaused = false;
+  setTimeout(updateMiniPlayer, 0);
   state.followNarration = true;
   clearTimeout(pauseTimer);
   stopNeural();
@@ -5442,6 +6294,13 @@ function stopNarration(resetBtn) {
 }
 async function advanceChapterOrStop() {
   markChapterComplete(state.currentChapter);
+  /* v3.12.0 (Audible): sleep timer "End of chapter". */
+  if (settings.sleepDefault === 'chapter' && state.playing) {
+    settings.sleepDefault = 0; saveSettings();
+    pauseNarration();
+    toast('Sleep timer: chapter finished');
+    return;
+  }
   narrTimingReport();
   const next = nextNarratableChapter(state.currentChapter + 1);
   if (next == null) {
@@ -5509,6 +6368,7 @@ function prevSentence() {
 function startSleepTimer() {
   clearTimeout(state.sleepTimerId);
   const mins = settings.sleepDefault || 0;
+  if (mins === 'chapter') return; // handled in advanceChapterOrStop
   if (!mins) return;
   state.sleepEndsAt = Date.now() + mins * 60000;
   state.sleepTimerId = setTimeout(() => { pauseNarration(); toast('Sleep timer stopped playback'); }, mins * 60000);
@@ -5520,6 +6380,7 @@ function updateHeader() {
   if (a) a.textContent = state.meta.author || '';
 }
 function updateAudioBar() {
+  updateMiniPlayer();
   updateHeader();
   const info = $('#abInfo');
   if (!info || !state.meta) return;
@@ -5630,6 +6491,7 @@ async function refreshOfflineDiag() {
         if (navigator.storage.persisted && await navigator.storage.persisted()) storagePart += ' · protected';
       }
     } catch (e3) {}
+    elx.dataset.ready = '1';
     elx.textContent = 'Offline status: ' + (shell ? 'app shell cached (' + shellCount + ' files)' : 'app shell not cached yet')
       + ' · fonts ' + (fontCount ? 'cached (' + fontCount + ')' : 'not cached yet')
       + ' · ' + voicePart + storagePart
@@ -5729,6 +6591,15 @@ function defineWord(word) {
 /* ---------------- themes / fonts / direction ---------------- */
 function applyTheme() {
   document.body.dataset.theme = settings.theme;
+  // v3.10.14 (user, 2026-12-24: white line at the bottom in dark
+  // theme): the browser paints the gesture-bar strip from the
+  // theme-color meta, which was fixed light. Follow the theme.
+  try {
+    const bg = getComputedStyle(document.body).getPropertyValue('--bg').trim();
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta && bg) meta.setAttribute('content', bg);
+    document.documentElement.style.background = bg;
+  } catch (e) {}
   document.querySelector('meta[name="theme-color"]').setAttribute('content', settings.theme === 'dark' ? '#171310' : settings.theme === 'white' ? '#f7f7f7' : '#f5eedd');
   // v3.1: sync the Lighting-tab theme swatches (white / cream / black)
   $$('#themeSwatches .swatch').forEach(b => b.classList.toggle('active', b.dataset.theme === settings.theme));
@@ -5779,9 +6650,62 @@ function setDirection(dir) {
 function showScreen(name) {
   $('#home').classList.toggle('hidden', name !== 'home');
   $('#reader').classList.toggle('hidden', name !== 'reader');
-  if (name === 'home') { renderLibrary(); renderContinueCard(); }
+  if (name === 'home') { renderLibrary(); renderContinueCard(); renderStats(); }
+  updateMiniPlayer();
+}
+/* v3.10.7 (user, 2026-12-24): back from a book goes to book
+   selection — never closes the app — and listening continues in a
+   small music-player capsule over the library. */
+function goLibraryKeepPlaying() {
+  if (state.meta) addBookmark(true);
+  savePosition();
+  showScreen('home');
+}
+function updateMiniPlayer() {
+  const mp = $('#miniPlayer'); if (!mp) return;
+  const homeVisible = !$('#home').classList.contains('hidden');
+  const active = !!(state.meta && (state.playing || state.speaking || NEURAL.miniPaused));
+  mp.classList.toggle('hidden', !(homeVisible && active));
+  if (homeVisible && active) {
+    const t = $('#miniTitle'); if (t) t.textContent = state.meta.title || 'Book';
+    const c = $('#miniChapter');
+    if (c) c.textContent = 'Chapter ' + (state.currentChapter + 1) + ' of ' + state.chapters.length + (state.playing ? ' · playing' : ' · paused');
+    const b = $('#miniPlay'); if (b) b.textContent = state.playing ? '⏸' : '▶';
+  }
 }
 function openReader() {
+  try { if (!(history.state && history.state.reader)) history.pushState({ reader: true }, ''); } catch (e) {}
+  // v3.10.16: immersive cover backdrop (top clear, fading down).
+  try {
+    const bd = $('#readerBackdrop'), rd = $('#reader');
+    let cover = state.meta && state.meta.coverUrl;
+    /* v3.10.22 (user, 2026-12-24): the book's own cover fills the
+       screen; only when a book has NO cover does a title-text
+       backdrop stand in. */
+    if (!cover && state.meta && state.meta.title) {
+      try {
+        const c = document.createElement('canvas'); c.width = 720; c.height = 1080;
+        const x = c.getContext('2d');
+        const desk = getComputedStyle(document.body).getPropertyValue('--desk').trim() || '#0F2167';
+        const g = x.createLinearGradient(0, 0, 0, 1080);
+        g.addColorStop(0, desk); g.addColorStop(1, '#000000');
+        x.fillStyle = g; x.fillRect(0, 0, 720, 1080);
+        x.fillStyle = '#ffffff'; x.textAlign = 'center';
+        x.font = 'bold 64px Georgia, serif';
+        const words = String(state.meta.title).split(/\s+/);
+        let line = '', ly = 300;
+        for (const w of words) {
+          if ((line + ' ' + w).trim().length > 16 && line) { x.fillText(line.trim(), 360, ly); ly += 82; line = w; }
+          else line = (line + ' ' + w).trim();
+        }
+        if (line) x.fillText(line, 360, ly);
+        if (state.meta.author) { x.font = '36px Georgia, serif'; x.globalAlpha = .85; x.fillText(state.meta.author, 360, ly + 90); }
+        cover = c.toDataURL('image/png');
+      } catch (e) {}
+    }
+    if (bd && cover) { bd.style.backgroundImage = 'url("' + cover + '")'; bd.classList.add('on'); rd.classList.add('immersive'); }
+    else if (bd) { bd.classList.remove('on'); rd.classList.remove('immersive'); }
+  } catch (e) {}
   showScreen('reader');
   document.body.classList.remove('focus-mode');
   // v3.2: paginate once the reader is actually visible — the open flow
@@ -5884,6 +6808,21 @@ function fmtSize(bytes) {
   if (bytes < 1048576) return Math.round(bytes / 1024) + ' KB';
   return (bytes / 1048576).toFixed(1) + ' MB';
 }
+/* v3.10.8 (user, 2026-12-24): remove a book right from its library
+   card — including entries whose file is already gone (the old
+   blueprint entry), which the Storage panel never listed. */
+async function deleteBookEverywhere(id) {
+  await idbDelete('books', id).catch(() => {});
+  try { if (window.caches) { const c = await caches.open(BOOK_CACHE); await c.delete(new Request(bookCacheKey(id))); } } catch (e) {}
+  try { localStorage.removeItem('epubreader.bookmeta.' + id); } catch (e) {}
+  const chs = await idbAll('chapters').catch(() => []);
+  for (const c of chs.filter(c => c.key.indexOf(id + '::') === 0)) await idbDelete('chapters', c.key).catch(() => {});
+  await idbClearAudioForBook(id).catch(() => {});
+  if (state.meta && state.meta.id === id) { stopNarration(false); state.meta = null; }
+  library = library.filter(b => b.id !== id); saveLibrary();
+  renderLibrary(); renderContinueCard(); updateMiniPlayer();
+  toast('Book removed');
+}
 function renderLibrary() {
   const list = $('#recentList');
   if (!list) return;
@@ -5905,6 +6844,15 @@ function renderLibrary() {
     const prog = b.chapters ? Math.round((b.progress || 0)) + '% · ' + (b.language || '').toUpperCase() + (typeLabel ? ' · ' + typeLabel : '') + (sizeLabel ? ' · ' + sizeLabel : '') : '';
     meta.appendChild(el('div', 'book-prog', prog));
     card.appendChild(meta);
+    const del = el('span', 'book-del', '✕');
+    del.title = 'Remove this book';
+    del.onclick = (ev) => {
+      ev.stopPropagation();
+      if (del.dataset.armed === '1') { deleteBookEverywhere(b.id); return; }
+      del.dataset.armed = '1'; del.textContent = 'Delete?'; del.classList.add('armed');
+      setTimeout(() => { del.dataset.armed = ''; del.textContent = '✕'; del.classList.remove('armed'); }, 3000);
+    };
+    card.appendChild(del);
     card.onclick = () => reopenBook(b.id);
     list.appendChild(card);
   });
@@ -5933,6 +6881,10 @@ function renderContinueCard() {
   card.classList.remove('hidden');
   $('#continueTitle').textContent = last.title + ' — ' + (last.author || '');
   $('#continuePos').textContent = 'Chapter ' + ((last.lastChapter || 0) + 1) + ' of ' + (last.chapters || '?') + ' · ' + (last.progress || 0) + '%';
+  const cov = $('#continueCover');
+  if (cov) { if (last.coverUrl) { cov.src = last.coverUrl; cov.classList.remove('hidden'); } else cov.classList.add('hidden'); }
+  const fill = $('#continueBarFill');
+  if (fill) fill.style.width = Math.min(100, Math.max(0, last.progress || 0)) + '%';
   const recapEl = $('#continueRecap');
   try {
     const auto = JSON.parse(localStorage.getItem('epubreader.auto.' + last.id) || 'null');
@@ -6226,7 +7178,13 @@ async function searchBook(q) {
   if (!hits.length) { res.appendChild(el('div', null, 'No matches')); return; }
   hits.forEach(h => {
     const d = el('div', null, (state.chapters[h.ch] ? state.chapters[h.ch].title : '') + ' — ' + h.text.slice(0, 80));
-    d.onclick = () => { loadChapter(h.ch); closeDrawer('search-pick'); };
+    d.onclick = async () => {
+      await loadChapter(h.ch);
+      closeDrawer('search-pick');
+      const ql = q.toLowerCase();
+      const idx = state.sentences.findIndex(sn => (sn.text || '').toLowerCase().indexOf(ql) >= 0);
+      if (idx >= 0) { state.sentenceIndex = idx; buildSentenceSpans(); scrollToSentence(); savePosition(); }
+    };
     res.appendChild(d);
   });
 }
@@ -6286,6 +7244,13 @@ $('#selectionMenu') && $('#selectionMenu').addEventListener('click', ev => {
 const pageClickHandler = ev => {
   // v3.2: a drag-curl release is not a tap — never speak a word for it.
   if (suppressClick) return;
+  /* v3.11.0 (Apple Books): margin taps turn the page. */
+  if (perView() === 1 && !window.getSelection().toString()) {
+    const r = ev.currentTarget.getBoundingClientRect();
+    const x = (ev.clientX - r.left) / Math.max(1, r.width);
+    if (x < 0.14) { const b = $('#btnPagePrev'); if (b) b.click(); return; }
+    if (x > 0.86) { const b = $('#btnPageNext'); if (b) b.click(); return; }
+  }
   const wEl = ev.target.closest('.w');
   if (wEl && wEl.textContent) {
     const lang = state.meta ? state.meta.language : 'en';
@@ -6386,24 +7351,160 @@ async function renderStoragePanel() {
     };
   });
 }
-// v3.10.6: device voice only — the phone's own voice is the engine for
-// every language. Panels name the actual phone voice, never Kokoro/Google.
 function voiceEngineLabel(lang) {
+  const code = langCode(lang);
+  const choice = voiceChoiceFor(code);
+  if (choice.indexOf('piper:') === 0) {
+    const v = PIPER_VOICES.find(x => x.id === choice.slice(6));
+    if (v) return 'Natural voice: ' + v.name + ' · downloaded, works offline';
+  }
+  if (choice === 'google') return 'Natural online voice' + (code === 'en' ? ' (' + googleLangTag(code) + ')' : '') + ' · device voice offline';
   const v = deviceVoiceFor(lang);
   return v ? ('Phone voice: ' + v.name + (v.localService ? ' · works offline' : '')) : 'No voice on this phone yet';
 }
-function updateVoicePanel() {
+async function updateVoicePanel() {
   const p = $('#voicePanel');
   if (!p) return;
+  refreshDeviceVoices();
+  const reg = regionInfo();
   const status = NEURAL.status ? '<p class="voice-status">' + esc(NEURAL.status) + '</p>' : '';
-  const cur = state.meta ? langDisplayName(langCode(state.meta.language)) : null;
-  p.innerHTML = '<h3>Voices on this phone</h3>' +
-    (cur ? '<p><b>This book (' + esc(cur) + '):</b> ' + esc(voiceEngineLabel(state.meta.language)) + '</p>' : '') +
-    '<p><b>English:</b> ' + esc(voiceEngineLabel('en')) + '</p>' +
-    '<p><b>Hindi:</b> ' + esc(voiceEngineLabel('hi')) + '</p>' +
-    '<p><b>Telugu:</b> ' + esc(voiceEngineLabel('te')) + '</p>' +
-    '<p>Your phone\u2019s own voice reads — fully offline, no servers, no downloads. To add a language voice: Phone Settings → Accessibility → Text-to-speech.</p>' +
-    status;
+  let html = '<h3>Voices</h3>' +
+    '<p>Auto: online, a natural voice reads; offline, your downloaded voice reads first, phone voice only if needed.</p>' +
+    '<p>Region: <b>' + esc(reg.region) + '</b> (from timezone ' + esc(reg.tz || '—') + '). English uses ' + esc(googleLangTag('en')) + '.</p>';
+  for (const [code, label] of [['en', 'English'], ['hi', 'Hindi'], ['te', 'Telugu']]) {
+    const choice = voiceChoiceFor(code);
+    const current = deviceVoiceFor(code);
+    html += '<p><b>' + label + '</b></p><div class="voice-pick-list">';
+    const opt = (val, text) => '<button type="button" class="voice-pick' + (choice === val ? ' active' : '') +
+      '" data-choice-lang="' + code + '" data-choice="' + val + '">' + (choice === val ? '✓ ' : '') + esc(text) + '</button>';
+    html += opt('auto', 'Auto — natural online, downloaded voice offline');
+    html += opt('google', 'Natural online voice' + (code === 'en' ? ' (' + googleLangTag(code) + ')' : '') + ' · Online');
+    html += opt('device', 'Phone voice' + (current ? ': ' + current.name : ' (none yet)') + ' · Offline');
+    if (code === 'te') {
+      for (const v of PIPER_VOICES) {
+        const dl = await piperDownloaded(v.id);
+        if (!dl) {
+          html += opt('piper:' + v.id, v.name + ' · Download ' + v.mb + ' MB once');
+          html += '<button type="button" class="voice-pick" data-dl="' + v.id + '">⬇ Download ' + esc(v.name) + ' (' + v.mb + ' MB + ' + PIPER_RUNTIME_MB + ' MB engine, once)</button>';
+        } else {
+          html += '<div class="voice-row">' + opt('piper:' + v.id, v.name + ' · Downloaded ✓ offline') +
+            '<button type="button" class="voice-del" data-del="' + v.id + '" aria-label="Delete ' + esc(v.name) + ' download" title="Delete download">🗑</button></div>';
+        }
+      }
+      const gsel = settings.piperGoogleSpeaker || 0;
+      html += '<button type="button" class="voice-pick" id="googleTeToggle">' + (googleTeOpen ? '▾' : '▸') + ' Google Telugu voices — selected: ' + esc(googleTeName(gsel)) + '</button>';
+      if (googleTeOpen) {
+        html += GOOGLE_TE_SPEAKERS.map((code2, i) =>
+          '<button type="button" class="voice-pick' + (i === gsel ? ' active' : '') + '" data-gspeaker="' + i + '">' +
+          (i === gsel ? '✓ ' : '') + esc(googleTeName(i)) + ' · ' + esc(code2) + ' · tap to hear</button>').join('');
+      }
+    }
+    html += '</div>';
+    const seenV = new Set();
+    const voices = DEVICE_VOICES.filter(v => {
+      if (!v.lang || v.lang.toLowerCase().indexOf(code) !== 0) return false;
+      const key = (v.name + '|' + v.lang.toLowerCase().replace(/[-_#].*$/, '')).toLowerCase();
+      if (seenV.has(key)) return false;
+      seenV.add(key);
+      return !(current && v.name === current.name);
+    }).sort((a, b) => (b.localService - a.localService));
+    if (voices.length > 1) {
+      html += '<div class="voice-pick-list">' + voices.map(v =>
+        '<button type="button" class="voice-pick' + (current && v.name === current.name ? ' active' : '') +
+        '" data-vlang="' + code + '" data-vname="' + esc(v.name) + '">' +
+        (current && v.name === current.name ? '✓ ' : '') + esc(v.name) + ' · ' + esc(v.lang) + (v.localService ? ' · offline' : '') +
+        '</button>').join('') + '</div>';
+    }
+  }
+  html += '<p class="set-note">Voice credits: Piper engine (GPL-3.0) with eSpeak NG phonemizer (GPL-3.0), ONNX Runtime Web (MIT). ' +
+    'Padmavathi &amp; Venkatesh: AI4Bharat IndicVoices-R dataset, CC-BY-4.0, trained by PravalX. ' +
+    'Google Telugu: Google crowdsourced Telugu speech (OpenSLR 66), CC BY-SA 4.0. ' +
+    'Models: rhasspy/piper-voices on Hugging Face. Downloaded voices stay until you delete them — hard refresh and clear cache keep them.</p>' + status;
+  p.innerHTML = html;
+  const sample = code => code === 'te' ? 'సముద్రం ఒడ్డున ఒక పాత దీపస్తంభం ఉండేది.' : code === 'hi' ? 'Namaste, main aapki kitaab padhungi.' : 'Hello, I will read your book.';
+  p.querySelectorAll('[data-choice]').forEach(btn => {
+    btn.onclick = async () => {
+      const code = btn.dataset.choiceLang, val = btn.dataset.choice;
+      settings.voiceChoice = settings.voiceChoice || {};
+      settings.voiceChoice[code] = val;
+      if (val.indexOf('piper:') === 0) settings.piperAutoId = val.slice(6);
+      saveSettings(); cancelPrefetch();
+      updateVoicePanel(); renderLangList();
+      if (val.indexOf('piper:') === 0) {
+        const v = PIPER_VOICES.find(x => x.id === val.slice(6));
+        if (v && !(await piperDownloaded(v.id))) { startPiperDownload(v); return; }
+      }
+      if (state.playing) { toast('Voice changed — applies from the next sentence.'); return; }
+      try { await speakNeural(sample(code), code, { rate: 1 }); } catch (e) { toast('Voice sample could not play — phone voice will read.'); }
+    };
+  });
+  p.querySelectorAll('[data-dl]').forEach(btn => {
+    btn.onclick = () => { const v = PIPER_VOICES.find(x => x.id === btn.dataset.dl); if (v) startPiperDownload(v); };
+  });
+  p.querySelectorAll('[data-del]').forEach(btn => {
+    btn.onclick = async () => {
+      const v = PIPER_VOICES.find(x => x.id === btn.dataset.del);
+      if (!v) return;
+      if (!btn.classList.contains('confirm')) {
+        btn.classList.add('confirm'); btn.textContent = 'Delete?';
+        setTimeout(() => { if (btn.isConnected) { btn.classList.remove('confirm'); btn.textContent = '🗑'; } }, 4000);
+        return;
+      }
+      await piperDelete(v); toast(v.name + ' download deleted'); updateVoicePanel();
+    };
+  });
+  const gt = p.querySelector('#googleTeToggle');
+  if (gt) gt.onclick = () => { googleTeOpen = !googleTeOpen; updateVoicePanel(); };
+  p.querySelectorAll('[data-gspeaker]').forEach(btn => {
+    btn.onclick = async () => {
+      settings.piperGoogleSpeaker = parseInt(btn.dataset.gspeaker, 10) || 0;
+      settings.voiceChoice = settings.voiceChoice || {};
+      settings.voiceChoice.te = 'piper:google';
+      settings.piperAutoId = 'google';
+      saveSettings(); cancelPrefetch();
+      updateVoicePanel(); renderLangList();
+      const v = PIPER_VOICES.find(x => x.id === 'google');
+      if (v && !(await piperDownloaded(v.id))) { startPiperDownload(v); return; }
+      if (state.playing) { toast('Voice changed — applies from the next sentence.'); return; }
+      try { await speakNeural(sample('te'), 'te', { rate: 1 }); } catch (e) { toast('Voice sample could not play — phone voice will read.'); }
+    };
+  });
+  p.querySelectorAll('.voice-pick[data-vname]').forEach(btn => {
+    btn.onclick = () => {
+      const code = btn.dataset.vlang, name = btn.dataset.vname;
+      settings.voicePick = settings.voicePick || {};
+      settings.voicePick[code] = name;
+      saveSettings(); cancelPrefetch();
+      updateVoicePanel(); renderLangList();
+      if (state.playing) { toast('Voice changed — applies from the next sentence.'); return; }
+      try {
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(sample(code));
+        const v = DEVICE_VOICES.find(x => x.name === name);
+        if (v) { u.voice = v; u.lang = v.lang; }
+        speechSynthesis.speak(u);
+      } catch (e) {}
+    };
+  });
+}
+function startPiperDownload(voice) {
+  toast('Downloading ' + voice.name + ' in the background — reading keeps working.');
+  setDlProgress('Downloading ' + voice.name + ' voice…', 0, 100);
+  piperDownload(voice, (done, total) => setDlProgress('Downloading ' + voice.name + ' voice…', done, total))
+    .then(() => {
+      hideDlBar();
+      settings.voiceChoice = settings.voiceChoice || {};
+      settings.voiceChoice.te = 'piper:' + voice.id;
+      settings.piperAutoId = voice.id;
+      saveSettings(); cancelPrefetch();
+      toast(voice.name + ' ready — Telugu now reads offline with this voice.');
+      updateVoicePanel();
+    })
+    .catch(e => {
+      hideDlBar();
+      toast('Voice download did not finish — phone voice keeps reading. ' + (e && e.message ? e.message : ''));
+      updateVoicePanel();
+    });
 }
 
 /* ---------------- mood menu ---------------- */
@@ -6445,7 +7546,149 @@ function wire() {
   // v3.6.4 (F79): Back is the normal exit path — write the auto-bookmark
   // here, after stopNarration's final savePosition, or the Continue
   // card's strict position check never matches and the quote hides.
-  $('#btnBack').onclick = () => { stopNarration(false); if (state.meta) addBookmark(true); showScreen('home'); };
+  $('#btnBack').onclick = () => { if (!$('#reader').classList.contains('hidden')) goLibraryKeepPlaying(); };
+  /* v3.10.17 (user, 2026-12-24): back on the home screen asks —
+     creatively — before exiting. A history trap keeps the app
+     alive until he chooses "Close it". */
+  try { history.replaceState({ app: true }, ''); history.pushState({ app: true }, ''); history.pushState({ app: true }, ''); } catch (e) {}
+  let exiting = false;
+  /* v3.12.4 (user, 2026-12-25: back still walks browser-like into old
+     documents with the update popup/header; "inka PWA app endhuku
+     chesam"): the history trap alone cannot stop cross-document
+     back (old reload entries load from bfcache, no popstate in this
+     document). The Navigation API intercepts traverse navigations
+     BEFORE they leave the app — back becomes an app action, always.
+     popstate remains as fallback where Navigation API is absent. */
+  const navApi = typeof navigation !== 'undefined' && navigation.addEventListener;
+  if (navApi) {
+    navigation.addEventListener('navigate', ev => {
+      if (exiting) return;
+      if (ev.navigationType === 'traverse' && ev.cancelable) {
+        ev.preventDefault();
+        handleAppBack();
+      }
+    });
+  }
+  /* bfcache restore of an old document: never show its stale UI. */
+  /* v3.12.8 (user video, 2026-12-25: Close it landed on the old
+     update-popup document, then old settings, then home): the exit
+     walk must pass THROUGH old documents silently, never stop on
+     them. A sessionStorage flag carries the exit across documents;
+     every restored document that sees it keeps walking out. */
+  function exitFlagFresh() {
+    try {
+      const t = +sessionStorage.getItem('epubreader.exiting') || 0;
+      return t && Date.now() - t < 15000;
+    } catch (e) { return false; }
+  }
+  window.addEventListener('pageshow', ev => {
+    lastBackAt = 0;
+    if (exitFlagFresh()) {
+      exiting = true;
+      history.back();
+      return;
+    }
+    exiting = false;
+    try { sessionStorage.removeItem('epubreader.exiting'); } catch (e) {}
+    if (ev.persisted) checkForUpdate();
+  });
+  let lastBackAt = 0;
+  let exitShownAt = 0;
+  function handleAppBack() {
+    if (exiting) { history.back(); return; }
+    /* v3.12.5 (user, 2026-12-25: double back → update popup again or
+       direct close without exit question): rapid backs are ONE back.
+       The trap re-arms first, and repeats inside 400ms are swallowed
+       so a double-tap can never race past the exit question. */
+    /* Trap depth 2, re-armed FIRST — even for a debounced repeat —
+       so a rapid second back always lands on a trap entry inside
+       this document, never on an old document. */
+    try { history.pushState({ app: true }, ''); history.pushState({ app: true }, ''); } catch (e) {}
+    const now = Date.now();
+    /* v3.12.9 (user, 2026-12-25): no Close it button. Exit popup
+       open + back/swipe again = exit. The 600ms guard stops the
+       same back (navigate+popstate) from exiting instantly. */
+    const popOpen = !$('#exitPopup').classList.contains('hidden');
+    if (popOpen && now - exitShownAt > 600) { doExit(); return; }
+    if (now - lastBackAt < 400) return;
+    lastBackAt = now;
+    const drawer = $('#drawer');
+    const openSheets = document.querySelectorAll('.sheet:not(.hidden)');
+    const sheet = openSheets.length ? openSheets[openSheets.length - 1] : null;
+    if (drawer && drawer.classList.contains('open')) { closeDrawer('back'); return; }
+    if (sheet && sheet.id !== 'exitPopup') { sheet.classList.add('hidden'); return; }
+    if (!$('#reader').classList.contains('hidden')) { goLibraryKeepPlaying(); return; }
+    // Home screen back: ask before exit.
+    const pop = $('#exitPopup');
+    if (pop && pop.classList.contains('hidden')) {
+      const last = library[0];
+      const img = $('#exitCover'), txt = $('#exitText');
+      if (last && last.coverUrl) { img.src = last.coverUrl; img.classList.remove('hidden'); }
+      else if (img) img.classList.add('hidden');
+      if (txt) txt.textContent = last
+        ? '“' + last.title + '” is bookmarked at ' + Math.round(last.progress || 0) + '%. The story will wait right here.'
+        : 'Your books will wait right here.';
+      pop.classList.remove('hidden');
+      exitShownAt = Date.now();
+    }
+  }
+  /* Both paths registered: Navigation API where it truly fires,
+     popstate everywhere. The 400ms debounce dedupes a back that
+     fires both, and the trap re-arms before the debounce return. */
+  window.addEventListener('popstate', handleAppBack);
+  /* v3.12.0 (Audible Car Mode): giant glanceable controls. */
+  const car = $('#carMode');
+  const syncCar = () => { const t = $('#carTitle'); if (t && state.meta) t.textContent = state.meta.title; const b = $('#carPlay'); if (b) b.textContent = state.playing ? '⏸' : '▶'; };
+  const btnCar = $('#btnCarMode');
+  if (btnCar && car) btnCar.onclick = () => { car.classList.remove('hidden'); syncCar(); };
+  const carPlay = $('#carPlay');
+  if (carPlay) carPlay.onclick = () => { playNarration(); setTimeout(syncCar, 50); };
+  const carBack = $('#carBack');
+  if (carBack) carBack.onclick = () => { const b = $('#btnBack15'); if (b) b.click(); };
+  const carBm = $('#carBookmark');
+  if (carBm) carBm.onclick = () => addBookmark(false);
+  const carExit = $('#carExit');
+  if (carExit && car) carExit.onclick = () => car.classList.add('hidden');
+  const btnExitNo = $('#btnExitNo');
+  if (btnExitNo) btnExitNo.onclick = () => $('#exitPopup').classList.add('hidden');
+  function doExit() {
+    /* v3.10.23 (user, 2026-12-24): "Close it" must actually close
+       the app; "Keep reading" stays, and the question returns on
+       EVERY home back press. */
+    exiting = true;
+    try { sessionStorage.setItem('epubreader.exiting', String(Date.now())); } catch (e) {}
+    /* If the walk-out did not leave the app, exiting must not stick:
+       reset so the next back asks the exit question again. */
+    setTimeout(() => { exiting = false; try { sessionStorage.removeItem('epubreader.exiting'); } catch (e) {} }, 16000);
+    stopNarration(false);
+    if (state.meta) addBookmark(true);
+    savePosition();
+    /* v3.12.2 (user, 2026-12-25: "exit kodithe app close avatledhu,
+       paiga about blank ani vasthundhi"): no about:blank. Walk the
+       history stack out — the popstate handler keeps calling
+       history.back() while exiting, and back past the first entry
+       closes the installed app, exactly like a native back-exit. */
+    try { window.close(); } catch (e) {}
+    /* Walk out in ONE jump: traverse to the first history entry,
+       then one more back leaves the app (native back-exit). */
+    try {
+      const entries = navigation.entries();
+      if (entries.length > 1) {
+        navigation.traverseTo(entries[0].key);
+        setTimeout(() => history.back(), 350);
+        return;
+      }
+    } catch (e) {}
+    history.back();
+    let steps = 0;
+    const walk = setInterval(() => { if (++steps > 60) { clearInterval(walk); return; } history.back(); }, 80);
+  };
+  const mp = $('#miniPlayer');
+  if (mp) {
+    $('#miniPlay').onclick = (ev) => { ev.stopPropagation(); if (state.playing) { NEURAL.miniPaused = true; pauseNarration(); } else { NEURAL.miniPaused = false; playNarration(); } updateMiniPlayer(); };
+    $('#miniClose').onclick = (ev) => { ev.stopPropagation(); NEURAL.miniPaused = false; stopNarration(false); updateMiniPlayer(); };
+    mp.onclick = () => { openReader(); };
+  }
   $('#btnPlay').onclick = playNarration;
   $('#btnPlayBelow').onclick = playNarration;
   $('#btnPrev').onclick = prevSentence;
@@ -6482,7 +7725,14 @@ function wire() {
   $('#btnBackup').onclick = backupLibrary;
   $('#btnRestore').onclick = () => $('#restoreInput').click();
   $('#btnStorage').onclick = () => { const p = $('#storagePanel'); p.classList.contains('hidden') ? renderStoragePanel() : p.classList.add('hidden'); };
-  $('#btnVoiceSetup').onclick = () => { updateVoicePanel(); $('#voiceSheet').classList.remove('hidden'); };
+  /* v3.13.8: Voices reachable DURING reading too — reader gear Settings
+     (Read aloud section) and reader ⋮ menu open the SAME voiceSheet.
+     It stacks above settingsSheet (later in DOM, same z-index); closing
+     it returns to reader/settings with place + playback untouched. */
+  function openVoices() { updateVoicePanel(); $('#voiceSheet').classList.remove('hidden'); }
+  $('#btnVoiceSetup').onclick = openVoices;
+  const bvs = $('#btnVoicesFromSettings'); if (bvs) bvs.onclick = openVoices;
+  const mv = $('#menuVoices'); if (mv) mv.onclick = () => { $('#readerMenu').classList.add('hidden'); openVoices(); };
   $('#btnVoiceClose').onclick = () => $('#voiceSheet').classList.add('hidden');
   $('#voiceSheet').addEventListener('click', ev => { if (ev.target.id === 'voiceSheet') ev.target.classList.add('hidden'); });
   $('#btnLanguages').onclick = () => { renderLangList(); $('#langSheet').classList.remove('hidden'); };
@@ -6500,9 +7750,9 @@ function wire() {
   $('#sleepMenu').addEventListener('click', ev => {
     const min = ev.target.dataset && ev.target.dataset.min;
     if (min == null) return;
-    settings.sleepDefault = parseInt(min, 10) || 0; saveSettings();
+    settings.sleepDefault = min === 'chapter' ? 'chapter' : (parseInt(min, 10) || 0); saveSettings();
     $('#sleepMenu').classList.add('hidden');
-    toast(min === '0' ? 'Sleep timer off' : 'Sleep timer: ' + min + ' min');
+    toast(min === '0' ? 'Sleep timer off' : min === 'chapter' ? 'Sleep timer: end of chapter' : 'Sleep timer: ' + min + ' min');
     if (state.playing) startSleepTimer();
   });
   $('#searchInput').addEventListener('input', ev => searchBook(ev.target.value));
@@ -6553,6 +7803,7 @@ function wire() {
   // v3.4 (fix f): no manual Genre dropdown any more — the genre is
   // auto-detected from the book and shown read-only in Settings.
   $('#setMoodFollow').addEventListener('change', ev => { settings.moodFollow = ev.target.checked; saveSettings(); setMood(state.mood); });
+  const sem = $('#setEmotion'); if (sem) sem.addEventListener('change', ev => { settings.emotion = ev.target.checked; saveSettings(); cancelPrefetch(); toast(settings.emotion ? 'Emotion reading on' : 'Emotion reading off — plain reading'); });
   $('#setSleepDefault').addEventListener('change', ev => { settings.sleepDefault = parseInt(ev.target.value, 10) || 0; saveSettings(); });
   const sev = $('#setEdgeVoice'); if (sev) sev.addEventListener('change', ev => { settings.edgeVoice = ev.target.value === 'male' ? 'male' : 'female'; saveSettings(); });
   const sen = $('#setEnVoice'); if (sen) sen.addEventListener('change', ev => { settings.enVoice = ev.target.value; saveSettings(); cancelPrefetch(); if (settings.enVoice !== 'natural') { try { if (NEURAL.kokoroWorker) NEURAL.kokoroWorker.terminate(); } catch (e) {} NEURAL.kokoroWorker = null; kokoroWorkerReady = null; NEURAL.kokoroWarmed = false; kokoroWarmupPromise = null; try { if (kokoroWorker2) kokoroWorker2.terminate(); } catch (e) {} kokoroWorker2 = null; kokoroWorker2Ready = null; } if (state.meta && langCode(state.meta.language) === 'en') prepareVoiceForBook().catch(() => {}); });
@@ -6572,6 +7823,8 @@ function wire() {
       // EVERY Escape even when the drawer was already closed, logging
       // phantom closes. No behaviour change: a closed drawer stays closed.
       if ($('#drawer').classList.contains('open')) closeDrawer('escape');
+      const vs = $('#voiceSheet');
+      if (vs && !vs.classList.contains('hidden')) { vs.classList.add('hidden'); return; }
       $('#settingsSheet').classList.add('hidden'); const rm = $('#readerMenu'); if (rm) rm.classList.add('hidden'); return;
     }
     if ($('#reader').classList.contains('hidden')) return;
@@ -6898,7 +8151,7 @@ function registerServiceWorker() {
    (version + source), so a probe asserts on that, not only on banner
    visibility. */
 const GITHUB_VERSION_API = 'https://api.github.com/repos/bnreddy-dev/offline-epub-reader/contents/version.json';
-async function checkForUpdate() {
+async function checkForUpdate(manual) {
   try {
     let data = null, source = null;
     try {
@@ -6932,9 +8185,48 @@ async function checkForUpdate() {
       source = 'version.json';
     }
     try { window.__lastCheck = { version: data && data.version, source, at: Date.now() }; } catch (e) {}
+    /* v3.10.18 (user, 2026-12-24: popup/header stuck looping): the
+       raw version races ahead of what GitHub Pages can actually
+       serve (edge lag ~10 min). Prompting then traps him — reload
+       lands the same build and the popup returns. Only prompt
+       when the Pages-served version itself is newer, i.e. the
+       update is truly deliverable by a reload. */
+    if (data && data.version && data.version !== APP_VERSION && source !== 'version.json') {
+      try {
+        const pr = await fetch('version.json', { cache: 'no-store' });
+        const pj = pr.ok ? await pr.json() : null;
+        if (!pj || pj.version === APP_VERSION) {
+          /* v3.12.1 (user, 2026-12-25: "check for updates kottina
+             there is no update"): manual check must tell the truth —
+             a newer version exists, server still catching up. */
+          if (manual) { const ud2 = $('#updateDiag'); if (ud2) ud2.textContent = 'Version ' + data.version + ' is coming — server updating, try in a minute. You are on ' + APP_VERSION + '.'; }
+          return;
+        }
+        data = pj; source = 'version.json';
+      } catch (e) { return; }
+    }
     const ud = $('#updateDiag');
-    if (ud && data && data.version) ud.textContent = 'Latest version: ' + data.version + (data.version === APP_VERSION ? ' (you are up to date)' : ' — update available');
-    if (data && data.version && data.version !== APP_VERSION) { showUpdateBanner(); showUpdatePopup(data.version); }
+    if (ud && data && data.version) ud.textContent = 'Latest version: ' + data.version + ' · You are on: ' + APP_VERSION + (data.version === APP_VERSION ? ' (up to date)' : ' — update available');
+    if (data && data.version && data.version === APP_VERSION) {
+      const b = $('#updateBanner'); if (b) b.classList.add('hidden');
+      const pop = $('#updatePopup'); if (pop) pop.classList.add('hidden');
+    }
+    if (data && data.version && data.version !== APP_VERSION) {
+      /* v3.10.12 (user, 2026-12-24: "oka popup ravachu. Enni push
+         ayina old popup ayina reload kottinaka latest refresh avvali
+         and popups ravadhu"): ONE popup, however many pushes.
+         Reload lands the LATEST version (hard-refresh path), and
+         after that no popups. If a reload still lands an older
+         build (stale edge), the popup does not return this session
+         — only the thin banner stays. */
+      showUpdateBanner();
+      let shown = null;
+      try { shown = localStorage.getItem('epubreader.updatePopupShownFor'); } catch (e) {}
+      if (manual || shown !== data.version) {
+        try { localStorage.setItem('epubreader.updatePopupShownFor', data.version); } catch (e) {}
+        showUpdatePopup(data.version);
+      }
+    }
   } catch (e) {}
 }
 function showUpdateBanner() {
@@ -6959,24 +8251,35 @@ function showUpdatePopup(version) {
    (epubreader-books-v1) and IndexedDB/localStorage, so books,
    bookmarks, notes and settings stay safe; voices simply download
    once more on next use. */
-async function hardRefresh() {
-  const btn = $('#btnHardRefresh');
-  if (btn) { btn.disabled = true; btn.textContent = 'Refreshing…'; }
+/* v3.12.3 (user, 2026-12-25): Reload on every update = HARD REFRESH.
+   What STAYS: books (IndexedDB + book cache), reading progress,
+   bookmarks/notes/highlights, settings, stats — all user data.
+   What GOES: every other cache (app shell, fonts, runtime, chapter
+   and audio caches) and stale update gates from older versions, so
+   the new build starts completely clean. */
+async function hardRefreshCore() {
+  try {
+    if (window.caches) {
+      const names = await caches.keys();
+      await Promise.all(names.filter(n => n !== BOOK_CACHE && n !== PIPER_CACHE && n !== 'cdn-v1').map(n => caches.delete(n)));
+    }
+  } catch (e) {}
+  try { localStorage.removeItem('epubreader.updatePopupShownFor'); } catch (e) {}
+  try { sessionStorage.removeItem('epubreader.updateDismissed'); } catch (e) {}
   try {
     if (navigator.serviceWorker) {
       const r = await navigator.serviceWorker.getRegistration().catch(() => null);
       if (r) await Promise.race([r.update(), sleep(2000)]).catch(() => {});
     }
   } catch (e) {}
-  try {
-    if (window.caches) {
-      const names = await caches.keys();
-      await Promise.all(names.filter(n => n.indexOf('app-shell-') === 0).map(n => caches.delete(n)));
-    }
-  } catch (e) {}
   const u = new URL(location.href);
   u.searchParams.set('v', String(Date.now()));
   location.href = u.toString();
+}
+async function hardRefresh() {
+  const btn = $('#btnHardRefresh');
+  if (btn) { btn.disabled = true; btn.textContent = 'Refreshing…'; }
+  await hardRefreshCore();
 }
 async function clearAppCaches() {
   const btn = $('#btnClearCache');
@@ -6984,7 +8287,7 @@ async function clearAppCaches() {
   try {
     if (window.caches) {
       const names = await caches.keys();
-      await Promise.all(names.filter(n => n !== BOOK_CACHE).map(n => caches.delete(n)));
+      await Promise.all(names.filter(n => n !== BOOK_CACHE && n !== PIPER_CACHE && n !== 'cdn-v1').map(n => caches.delete(n)));
     }
     saveLangDlState({});
     cancelPrefetch();
@@ -7000,25 +8303,20 @@ async function clearAppCaches() {
     if (btn) { btn.disabled = false; btn.textContent = 'Clear cache'; btn.dataset.armed = ''; }
   }
 }
-function doUpdateReload() {
-  // v3.9.2: visible feedback + give the new service worker a moment
-  // to activate before navigating, so one tap usually lands the
-  // update (the popup reappears if the CDN edge is still stale).
+async function doUpdateReload() {
+  // v3.10.10 (user, 2026-12-24: "enni tyms click chesina avatam
+  // ledhu, malli malli adhe popup"): a plain reload was served the
+  // OLD shell from cache, so the popup returned forever. Reload now
+  // does the hard-refresh path: drop the shell caches, force the
+  // service worker update, then navigate cache-busted. Books,
+  // place and settings are untouched.
   ['#btnUpdateNow', '#btnUpdateReload'].forEach(sel => { const b = $(sel); if (b) { b.disabled = true; b.textContent = 'Reloading…'; } });
-  const go = () => {
-    const u = new URL(location.href);
-    u.searchParams.set('v', String(Date.now()));
-    location.href = u.toString();
-  };
-  try {
-    navigator.serviceWorker.getRegistration()
-      .then(r => r ? Promise.race([r.update(), sleep(1500)]) : null)
-      .then(() => sleep(400)).then(go).catch(go);
-  } catch (e) { go(); }
+  await hardRefreshCore();
 }
 
 /* ---------------- init ---------------- */
 async function init() {
+  updateNetUI();
   // v3.6.5 (U): strip a one-time reload cache-buster (?v=...) from the URL
   // so the address bar shows the plain link (clean-link rule). Only the
   // 'v' parameter added by the update-banner reload is removed; any other
@@ -7054,7 +8352,7 @@ async function init() {
   const sev2 = $('#setEdgeVoice'); if (sev2) sev2.value = settings.edgeVoice === 'male' ? 'male' : 'female';
   const sen2 = $('#setEnVoice'); if (sen2) sen2.value = settings.enVoice || 'device';
   const ste2 = $('#setTehiVoice'); if (ste2) ste2.value = settings.tehiVoice === 'google' ? 'google' : 'device';
-  const bcu = $('#btnCheckUpdate'); if (bcu) bcu.onclick = () => { const ud = $('#updateDiag'); if (ud) ud.textContent = 'Checking…'; checkForUpdate().then(() => { const u2 = $('#updateDiag'); if (u2 && u2.textContent === 'Checking…') u2.textContent = 'Latest version: ' + APP_VERSION + ' (you are up to date)'; }); };
+  const bcu = $('#btnCheckUpdate'); if (bcu) bcu.onclick = () => { const ud = $('#updateDiag'); if (ud) ud.textContent = 'Checking…'; checkForUpdate(true).then(() => { const u2 = $('#updateDiag'); if (u2 && u2.textContent === 'Checking…') u2.textContent = 'Could not check — no connection? You are on ' + APP_VERSION + '.'; }); };
   const bhr = $('#btnHardRefresh'); if (bhr) bhr.onclick = () => { hardRefresh(); };
   const bcc = $('#btnClearCache');
   if (bcc) bcc.onclick = () => {
@@ -7065,6 +8363,7 @@ async function init() {
   };
   edgeDiag(window.__edgeTtsDiag || 'Edge status: not tried yet this session');
   const sm = $('#setMoodFollow'); if (sm) sm.checked = !!settings.moodFollow;
+  const sem2 = $('#setEmotion'); if (sem2) sem2.checked = settings.emotion !== false;
   const sl = $('#setLargeText'); if (sl) sl.checked = !!settings.largeText;
   const sh = $('#setHighContrast'); if (sh) sh.checked = !!settings.highContrast;
   // v3.1: sync the Lighting-tab toggles + brightness slider.
@@ -7103,6 +8402,7 @@ async function init() {
     }
   } catch (e) {}
   refreshDeviceVoices();
+  warmVoiceForBook(); // v3.13.5: app open — detect online/offline, warm right voice
   try { if (window.speechSynthesis) speechSynthesis.onvoiceschanged = () => { refreshDeviceVoices(); renderLangList(); }; } catch (e) {}
   window.addEventListener('error', (ev) => {
     try {
@@ -7140,12 +8440,13 @@ async function init() {
   window.__reader = {
     state, settings,
     openEpub, openPdf, handleFile, loadChapter, playNarration, pauseNarration,
-    showPage, nextSentence, prevSentence, buildSentenceSpans,
+    showPage, nextSentence, prevSentence, buildSentenceSpans, synthesizeNeural, warmVoiceForBook, downloadedPiperFor, piperSynth, piperEnsureLoaded, PIPER_VOICES, piperDownloaded,
     version: APP_VERSION
   };
 }
 document.addEventListener('DOMContentLoaded', init);
 if (document.readyState !== 'loading') init();
+
 
 </script>
 </body>
